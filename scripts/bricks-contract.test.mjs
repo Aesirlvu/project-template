@@ -119,9 +119,10 @@ check(
   authBricks?.type === "registry:block"
 )
 check(
-  "auth-bricks depends on the ui-kit",
+  "auth-bricks depends on the ui families",
   Array.isArray(authBricks?.registryDependencies) &&
-    authBricks.registryDependencies.includes("Aesirlvu/project-template/ui-kit")
+    authBricks.registryDependencies.includes("Aesirlvu/project-template/ui-core") &&
+    authBricks.registryDependencies.includes("Aesirlvu/project-template/ui-forms")
 )
 
 check("registry.json declares auth-stack", authStack !== undefined)
@@ -132,8 +133,15 @@ check(
   stackDeps.some((dep) => dep.includes("better-auth"))
 )
 check(
-  "auth-stack depends on drizzle-orm",
-  stackDeps.some((dep) => dep.includes("drizzle-orm"))
+  "auth-stack depends on db-stack",
+  Array.isArray(authStack?.registryDependencies) &&
+    authStack.registryDependencies.includes("Aesirlvu/project-template/db-stack")
+)
+const dbStack = items.find((item) => item.name === "db-stack")
+const dbStackDeps = Array.isArray(dbStack?.dependencies) ? dbStack.dependencies : []
+check(
+  "db-stack depends on drizzle-orm",
+  dbStackDeps.some((dep) => dep.includes("drizzle-orm"))
 )
 check(
   "auth-stack declares BETTER_AUTH_SECRET",
