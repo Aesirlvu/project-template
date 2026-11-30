@@ -4,10 +4,38 @@
   "homepage": "https://github.com/Aesirlvu/project-template",
   "items": [
     {
-      "name": "base-setup",
+      "name": "lib-core",
+      "type": "registry:lib",
+      "title": "Lib core",
+      "description": "Framework-agnostic utilities shared by every other layer: the `cn` class helper, the tailwind-compose definitions and the raw composer.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "dependencies": [
+        "cn@^0.5.2",
+        "tailwind-compose@^1.1.1"
+      ],
+      "files": [
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "lib/tailwind-compose.ts",
+          "type": "registry:lib",
+          "target": "@lib/tailwind-compose.ts"
+        },
+        {
+          "path": "lib/compose-raw.ts",
+          "type": "registry:lib",
+          "target": "@lib/compose-raw.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme",
       "type": "registry:base",
-      "title": "Base setup",
-      "description": "Next.js + shadcn/ui base design system with theme provider, CSS variables, and the Button component. Dependencies are merged into your package.json.",
+      "title": "Theme",
+      "description": "Design-system surface: the global stylesheet with the CSS variables, the theme provider and the PostCSS config. The only item that writes `~/app/globals.css`, `~/postcss.config.mjs` and injects `cssVars`.",
       "author": "Aesirlvu <https://github.com/Aesirlvu>",
       "extends": "none",
       "style": "base-sera",
@@ -15,13 +43,8 @@
       "baseColor": "zinc",
       "theme": "zinc",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "@tabler/icons-react@^3.51.0",
-        "class-variance-authority@^0.7.1",
-        "cn@^0.5.2",
         "next-themes@^0.4.6",
         "shadcn@^4.23.0",
-        "tailwind-compose@^1.1.1",
         "tw-animate-css@^1.4.0"
       ],
       "devDependencies": [
@@ -40,26 +63,6 @@
           "target": "@components/theme-provider.tsx"
         },
         {
-          "path": "components/ui/button.tsx",
-          "type": "registry:ui",
-          "target": "@ui/button.tsx"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:lib",
-          "target": "@lib/utils.ts"
-        },
-        {
-          "path": "lib/tailwind-compose.ts",
-          "type": "registry:lib",
-          "target": "@lib/tailwind-compose.ts"
-        },
-        {
-          "path": "lib/compose-raw.ts",
-          "type": "registry:lib",
-          "target": "@lib/compose-raw.ts"
-        },
-        {
           "path": "postcss.config.mjs",
           "type": "registry:file",
           "target": "~/postcss.config.mjs"
@@ -74,10 +77,10 @@
       }
     },
     {
-      "name": "ui-kit",
+      "name": "ui-core",
       "type": "registry:block",
-      "title": "UI kit",
-      "description": "The full shadcn/ui component set (63 components) plus the hooks and utilities they need, with internal variant definitions migrated to tailwind-compose.",
+      "title": "UI core",
+      "description": "The hub primitives (button, dialog, tooltip, dropdown-menu and friends) plus the shared hooks and the code highlighter every primitive family builds on.",
       "author": "Aesirlvu <https://github.com/Aesirlvu>",
       "dependencies": [
         "@shadcn/react@^0.3.1",
@@ -89,26 +92,280 @@
         "react-day-picker@^10.0.2",
         "react-resizable-panels@^4.21.0",
         "recharts@^3.8.0",
-        "shiki@^4.6.0"
+        "shiki@^4.6.0",
+        "@base-ui/react@^1.9.0",
+        "@tabler/icons-react@^3.51.0"
       ],
       "registryDependencies": [
-        "Aesirlvu/project-template/base-setup"
+        "Aesirlvu/project-template/lib-core"
       ],
       "files": [
         {
-          "path": "components/ui/accordion.tsx",
+          "path": "components/ui/button.tsx",
           "type": "registry:ui",
-          "target": "@ui/accordion.tsx"
+          "target": "@ui/button.tsx"
         },
+        {
+          "path": "components/ui/button-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button-group.tsx"
+        },
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle.tsx"
+        },
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle-group.tsx"
+        },
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/separator.tsx"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input.tsx"
+        },
+        {
+          "path": "components/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "@ui/textarea.tsx"
+        },
+        {
+          "path": "components/ui/label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/label.tsx"
+        },
+        {
+          "path": "components/ui/input-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-group.tsx"
+        },
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dialog.tsx"
+        },
+        {
+          "path": "components/ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sheet.tsx"
+        },
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.tsx"
+        },
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tooltip.tsx"
+        },
+        {
+          "path": "components/ui/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "@ui/collapsible.tsx"
+        },
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "hooks/use-mobile.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-mobile.ts"
+        },
+        {
+          "path": "hooks/use-highlighted-code.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-highlighted-code.ts"
+        },
+        {
+          "path": "lib/highlighter.tsx",
+          "type": "registry:lib",
+          "target": "@lib/highlighter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ui-forms",
+      "type": "registry:block",
+      "title": "UI forms",
+      "description": "Form controls: field, checkbox, radio-group, switch, select, native-select, input-otp, calendar, combobox, slider and questionnaire.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "registryDependencies": [
+        "Aesirlvu/project-template/lib-core",
+        "Aesirlvu/project-template/ui-core"
+      ],
+      "files": [
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        },
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/checkbox.tsx"
+        },
+        {
+          "path": "components/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/radio-group.tsx"
+        },
+        {
+          "path": "components/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "@ui/switch.tsx"
+        },
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select.tsx"
+        },
+        {
+          "path": "components/ui/native-select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/native-select.tsx"
+        },
+        {
+          "path": "components/ui/input-otp.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-otp.tsx"
+        },
+        {
+          "path": "components/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar.tsx"
+        },
+        {
+          "path": "components/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        },
+        {
+          "path": "components/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slider.tsx"
+        },
+        {
+          "path": "components/ui/questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "@ui/questionnaire.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ui-overlays",
+      "type": "registry:block",
+      "title": "UI overlays",
+      "description": "Overlay primitives: alert-dialog, drawer, popover, hover-card, context-menu and command.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "registryDependencies": [
+        "Aesirlvu/project-template/lib-core",
+        "Aesirlvu/project-template/ui-core"
+      ],
+      "files": [
         {
           "path": "components/ui/alert-dialog.tsx",
           "type": "registry:ui",
           "target": "@ui/alert-dialog.tsx"
         },
         {
-          "path": "components/ui/alert.tsx",
+          "path": "components/ui/drawer.tsx",
           "type": "registry:ui",
-          "target": "@ui/alert.tsx"
+          "target": "@ui/drawer.tsx"
+        },
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popover.tsx"
+        },
+        {
+          "path": "components/ui/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hover-card.tsx"
+        },
+        {
+          "path": "components/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-menu.tsx"
+        },
+        {
+          "path": "components/ui/command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ui-navigation",
+      "type": "registry:block",
+      "title": "UI navigation",
+      "description": "Navigation primitives: breadcrumb, navigation-menu, menubar, pagination, tabs, sidebar and direction.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "registryDependencies": [
+        "Aesirlvu/project-template/lib-core",
+        "Aesirlvu/project-template/ui-core"
+      ],
+      "files": [
+        {
+          "path": "components/ui/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumb.tsx"
+        },
+        {
+          "path": "components/ui/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.tsx"
+        },
+        {
+          "path": "components/ui/menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar.tsx"
+        },
+        {
+          "path": "components/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pagination.tsx"
+        },
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tabs.tsx"
+        },
+        {
+          "path": "components/ui/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sidebar.tsx"
+        },
+        {
+          "path": "components/ui/direction.tsx",
+          "type": "registry:ui",
+          "target": "@ui/direction.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ui-data-display",
+      "type": "registry:block",
+      "title": "UI data display",
+      "description": "Data-display primitives: accordion, aspect-ratio, attachment, avatar, badge, bubble, card, carousel, chart, code-block, empty, item, kbd, marker, message, message-scroller, progress, resizable, scroll-area, table and trace.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "registryDependencies": [
+        "Aesirlvu/project-template/lib-core",
+        "Aesirlvu/project-template/ui-core"
+      ],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/accordion.tsx"
         },
         {
           "path": "components/ui/aspect-ratio.tsx",
@@ -131,24 +388,9 @@
           "target": "@ui/badge.tsx"
         },
         {
-          "path": "components/ui/breadcrumb.tsx",
-          "type": "registry:ui",
-          "target": "@ui/breadcrumb.tsx"
-        },
-        {
           "path": "components/ui/bubble.tsx",
           "type": "registry:ui",
           "target": "@ui/bubble.tsx"
-        },
-        {
-          "path": "components/ui/button-group.tsx",
-          "type": "registry:ui",
-          "target": "@ui/button-group.tsx"
-        },
-        {
-          "path": "components/ui/calendar.tsx",
-          "type": "registry:ui",
-          "target": "@ui/calendar.tsx"
         },
         {
           "path": "components/ui/card.tsx",
@@ -166,84 +408,14 @@
           "target": "@ui/chart.tsx"
         },
         {
-          "path": "components/ui/checkbox.tsx",
-          "type": "registry:ui",
-          "target": "@ui/checkbox.tsx"
-        },
-        {
           "path": "components/ui/code-block.tsx",
           "type": "registry:ui",
           "target": "@ui/code-block.tsx"
         },
         {
-          "path": "components/ui/collapsible.tsx",
-          "type": "registry:ui",
-          "target": "@ui/collapsible.tsx"
-        },
-        {
-          "path": "components/ui/combobox.tsx",
-          "type": "registry:ui",
-          "target": "@ui/combobox.tsx"
-        },
-        {
-          "path": "components/ui/command.tsx",
-          "type": "registry:ui",
-          "target": "@ui/command.tsx"
-        },
-        {
-          "path": "components/ui/context-menu.tsx",
-          "type": "registry:ui",
-          "target": "@ui/context-menu.tsx"
-        },
-        {
-          "path": "components/ui/dialog.tsx",
-          "type": "registry:ui",
-          "target": "@ui/dialog.tsx"
-        },
-        {
-          "path": "components/ui/direction.tsx",
-          "type": "registry:ui",
-          "target": "@ui/direction.tsx"
-        },
-        {
-          "path": "components/ui/drawer.tsx",
-          "type": "registry:ui",
-          "target": "@ui/drawer.tsx"
-        },
-        {
-          "path": "components/ui/dropdown-menu.tsx",
-          "type": "registry:ui",
-          "target": "@ui/dropdown-menu.tsx"
-        },
-        {
           "path": "components/ui/empty.tsx",
           "type": "registry:ui",
           "target": "@ui/empty.tsx"
-        },
-        {
-          "path": "components/ui/field.tsx",
-          "type": "registry:ui",
-          "target": "@ui/field.tsx"
-        },
-        {
-          "path": "components/ui/hover-card.tsx",
-          "type": "registry:ui",
-          "target": "@ui/hover-card.tsx"
-        },
-        {
-          "path": "components/ui/input-group.tsx",
-          "type": "registry:ui",
-          "target": "@ui/input-group.tsx"
-        },
-        {
-          "path": "components/ui/input-otp.tsx",
-          "type": "registry:ui",
-          "target": "@ui/input-otp.tsx"
-        },
-        {
-          "path": "components/ui/input.tsx",
-          "type": "registry:ui",
-          "target": "@ui/input.tsx"
         },
         {
           "path": "components/ui/item.tsx",
@@ -256,24 +428,9 @@
           "target": "@ui/kbd.tsx"
         },
         {
-          "path": "components/ui/label.tsx",
-          "type": "registry:ui",
-          "target": "@ui/label.tsx"
-        },
-        {
           "path": "components/ui/marker.tsx",
           "type": "registry:ui",
           "target": "@ui/marker.tsx"
-        },
-        {
-          "path": "components/ui/menubar.tsx",
-          "type": "registry:ui",
-          "target": "@ui/menubar.tsx"
-        },
-        {
-          "path": "components/ui/message-scroller.tsx",
-          "type": "registry:ui",
-          "target": "@ui/message-scroller.tsx"
         },
         {
           "path": "components/ui/message.tsx",
@@ -281,39 +438,14 @@
           "target": "@ui/message.tsx"
         },
         {
-          "path": "components/ui/native-select.tsx",
+          "path": "components/ui/message-scroller.tsx",
           "type": "registry:ui",
-          "target": "@ui/native-select.tsx"
-        },
-        {
-          "path": "components/ui/navigation-menu.tsx",
-          "type": "registry:ui",
-          "target": "@ui/navigation-menu.tsx"
-        },
-        {
-          "path": "components/ui/pagination.tsx",
-          "type": "registry:ui",
-          "target": "@ui/pagination.tsx"
-        },
-        {
-          "path": "components/ui/popover.tsx",
-          "type": "registry:ui",
-          "target": "@ui/popover.tsx"
+          "target": "@ui/message-scroller.tsx"
         },
         {
           "path": "components/ui/progress.tsx",
           "type": "registry:ui",
           "target": "@ui/progress.tsx"
-        },
-        {
-          "path": "components/ui/questionnaire.tsx",
-          "type": "registry:ui",
-          "target": "@ui/questionnaire.tsx"
-        },
-        {
-          "path": "components/ui/radio-group.tsx",
-          "type": "registry:ui",
-          "target": "@ui/radio-group.tsx"
         },
         {
           "path": "components/ui/resizable.tsx",
@@ -326,59 +458,32 @@
           "target": "@ui/scroll-area.tsx"
         },
         {
-          "path": "components/ui/select.tsx",
-          "type": "registry:ui",
-          "target": "@ui/select.tsx"
-        },
-        {
-          "path": "components/ui/separator.tsx",
-          "type": "registry:ui",
-          "target": "@ui/separator.tsx"
-        },
-        {
-          "path": "components/ui/sheet.tsx",
-          "type": "registry:ui",
-          "target": "@ui/sheet.tsx"
-        },
-        {
-          "path": "components/ui/sidebar.tsx",
-          "type": "registry:ui",
-          "target": "@ui/sidebar.tsx"
-        },
-        {
-          "path": "components/ui/skeleton.tsx",
-          "type": "registry:ui",
-          "target": "@ui/skeleton.tsx"
-        },
-        {
-          "path": "components/ui/slider.tsx",
-          "type": "registry:ui",
-          "target": "@ui/slider.tsx"
-        },
-        {
-          "path": "components/ui/spinner.tsx",
-          "type": "registry:ui",
-          "target": "@ui/spinner.tsx"
-        },
-        {
-          "path": "components/ui/switch.tsx",
-          "type": "registry:ui",
-          "target": "@ui/switch.tsx"
-        },
-        {
           "path": "components/ui/table.tsx",
           "type": "registry:ui",
           "target": "@ui/table.tsx"
         },
         {
-          "path": "components/ui/tabs.tsx",
+          "path": "components/ui/trace.tsx",
           "type": "registry:ui",
-          "target": "@ui/tabs.tsx"
-        },
+          "target": "@ui/trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ui-feedback",
+      "type": "registry:block",
+      "title": "UI feedback",
+      "description": "Feedback primitives: alert, toast and spinner.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "registryDependencies": [
+        "Aesirlvu/project-template/lib-core",
+        "Aesirlvu/project-template/ui-core"
+      ],
+      "files": [
         {
-          "path": "components/ui/textarea.tsx",
+          "path": "components/ui/alert.tsx",
           "type": "registry:ui",
-          "target": "@ui/textarea.tsx"
+          "target": "@ui/alert.tsx"
         },
         {
           "path": "components/ui/toast.tsx",
@@ -386,48 +491,430 @@
           "target": "@ui/toast.tsx"
         },
         {
-          "path": "components/ui/toggle-group.tsx",
+          "path": "components/ui/spinner.tsx",
           "type": "registry:ui",
-          "target": "@ui/toggle-group.tsx"
-        },
+          "target": "@ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shell-core",
+      "type": "registry:block",
+      "title": "Shell core",
+      "description": "Shared application-shell primitives (nav types, nav link and sidebar nav) used by both the desktop and mobile shells.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "registryDependencies": [
+        "Aesirlvu/project-template/lib-core"
+      ],
+      "files": [
         {
-          "path": "components/ui/toggle.tsx",
-          "type": "registry:ui",
-          "target": "@ui/toggle.tsx"
-        },
-        {
-          "path": "components/ui/tooltip.tsx",
-          "type": "registry:ui",
-          "target": "@ui/tooltip.tsx"
-        },
-        {
-          "path": "components/ui/trace.tsx",
-          "type": "registry:ui",
-          "target": "@ui/trace.tsx"
-        },
-        {
-          "path": "hooks/use-highlighted-code.ts",
-          "type": "registry:hook",
-          "target": "@hooks/use-highlighted-code.ts"
-        },
-        {
-          "path": "hooks/use-mobile.ts",
-          "type": "registry:hook",
-          "target": "@hooks/use-mobile.ts"
-        },
-        {
-          "path": "lib/highlighter.tsx",
+          "path": "components/shell/types.ts",
           "type": "registry:lib",
-          "target": "@lib/highlighter.tsx"
+          "target": "@components/shell/types.ts"
+        },
+        {
+          "path": "components/shell/nav-link.tsx",
+          "type": "registry:component",
+          "target": "@components/shell/nav-link.tsx"
+        },
+        {
+          "path": "components/shell/sidebar-nav.tsx",
+          "type": "registry:component",
+          "target": "@components/shell/sidebar-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "App shell",
+      "description": "Desktop application shell with sidebar navigation and topbar, composed over the shared shell primitives.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "registryDependencies": [
+        "Aesirlvu/project-template/lib-core",
+        "Aesirlvu/project-template/shell-core"
+      ],
+      "files": [
+        {
+          "path": "components/shell/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/shell/app-sidebar.tsx"
+        },
+        {
+          "path": "components/shell/app-topbar.tsx",
+          "type": "registry:component",
+          "target": "@components/shell/app-topbar.tsx"
+        },
+        {
+          "path": "components/shell/app-shell.tsx",
+          "type": "registry:component",
+          "target": "@components/shell/app-shell.tsx"
         }
       ],
-      "docs": "Installs the complete shadcn/ui component set. Components whose public API exposes a `xxxVariants` helper keep `class-variance-authority`; the rest use tailwind-compose internally with identical class output. Consumers that already run `npx shadcn@latest add --all` can skip this item."
+      "docs": "Requires `shell-core`. Import `AppShell` from `@/components/shell/app-shell` and pass a `NavSection[]` describing your navigation."
+    },
+    {
+      "name": "mobile-shell",
+      "type": "registry:block",
+      "title": "Mobile shell",
+      "description": "Mobile-first application shell with a drawer menu and bottom tab bar, including safe-area handling, composed over the shared shell primitives.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "registryDependencies": [
+        "Aesirlvu/project-template/lib-core",
+        "Aesirlvu/project-template/shell-core"
+      ],
+      "files": [
+        {
+          "path": "components/shell/mobile-nav.tsx",
+          "type": "registry:component",
+          "target": "@components/shell/mobile-nav.tsx"
+        },
+        {
+          "path": "components/shell/mobile-tab-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/shell/mobile-tab-bar.tsx"
+        },
+        {
+          "path": "components/shell/mobile-shell.tsx",
+          "type": "registry:component",
+          "target": "@components/shell/mobile-shell.tsx"
+        }
+      ],
+      "docs": "Requires `shell-core`. Import `MobileShell` from `@/components/shell/mobile-shell` and `MobileTabBar` from `@/components/shell/mobile-tab-bar`."
+    },
+    {
+      "name": "db-stack",
+      "type": "registry:lib",
+      "title": "Database stack",
+      "description": "Optional Drizzle ORM + Neon (Postgres) integration: the database client, the auth schema and the drizzle-kit config.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "dependencies": [
+        "@neondatabase/serverless@^1.2.2",
+        "drizzle-orm@^0.45.4"
+      ],
+      "devDependencies": [
+        "drizzle-kit@^0.31.11",
+        "pg@^8.23.1",
+        "@types/pg@^8.15.5"
+      ],
+      "envVars": {
+        "DATABASE_URL": ""
+      },
+      "files": [
+        {
+          "path": "lib/db/index.ts",
+          "type": "registry:lib",
+          "target": "@lib/db/index.ts"
+        },
+        {
+          "path": "lib/db/schema/auth.ts",
+          "type": "registry:lib",
+          "target": "@lib/db/schema/auth.ts"
+        },
+        {
+          "path": "drizzle.config.ts",
+          "type": "registry:file",
+          "target": "~/drizzle.config.ts"
+        }
+      ],
+      "docs": "Requires DATABASE_URL (Neon Postgres). Generate and apply the schema with `npx drizzle-kit generate` then `npx drizzle-kit migrate`."
+    },
+    {
+      "name": "auth-stack",
+      "type": "registry:lib",
+      "title": "Auth stack",
+      "description": "Optional Better Auth integration: the server and client auth instances plus the Next.js route handler. Pair with `db-stack` for the database client and schema.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "dependencies": [
+        "better-auth@^1.7.29"
+      ],
+      "registryDependencies": [
+        "Aesirlvu/project-template/db-stack"
+      ],
+      "envVars": {
+        "BETTER_AUTH_SECRET": "",
+        "BETTER_AUTH_URL": "http://localhost:3000"
+      },
+      "files": [
+        {
+          "path": "lib/auth.ts",
+          "type": "registry:lib",
+          "target": "@lib/auth.ts"
+        },
+        {
+          "path": "lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "@lib/auth-client.ts"
+        },
+        {
+          "path": "templates/auth/route.ts",
+          "type": "registry:file",
+          "target": "~/app/api/auth/[...all]/route.ts"
+        }
+      ],
+      "docs": "Requires DATABASE_URL (Neon Postgres), BETTER_AUTH_SECRET (>=32 chars, `openssl rand -base64 32`) and BETTER_AUTH_URL. The route handler installs to app/api/auth/[...all]/route.ts. Pair with `auth-bricks` for the views. See docs/bricks.md."
+    },
+    {
+      "name": "ai-stack",
+      "type": "registry:lib",
+      "title": "AI stack",
+      "description": "Optional AI SDK 7 integration through the Vercel AI Gateway, with a shared provider and a streaming completion helper.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "dependencies": [
+        "ai@^7.0.165",
+        "zod@^4.6.7"
+      ],
+      "devDependencies": [
+        "@types/node@^20"
+      ],
+      "envVars": {
+        "AI_GATEWAY_API_KEY": "",
+        "AI_DEFAULT_MODEL": "openai/gpt-5-mini"
+      },
+      "files": [
+        {
+          "path": "lib/ai/provider.ts",
+          "type": "registry:lib",
+          "target": "@lib/ai/provider.ts"
+        },
+        {
+          "path": "lib/ai/completion.ts",
+          "type": "registry:lib",
+          "target": "@lib/ai/completion.ts"
+        },
+        {
+          "path": "env.example",
+          "type": "registry:file",
+          "target": "~/env.example"
+        }
+      ]
+    },
+    {
+      "name": "docs-pack",
+      "type": "registry:file",
+      "title": "Docs pack",
+      "description": "Architecture and conventions documentation plus agent instructions, ready to drop into a new project.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "files": [
+        {
+          "path": "docs/architecture.md",
+          "type": "registry:file",
+          "target": "~/docs/architecture.md"
+        },
+        {
+          "path": "docs/conventions.md",
+          "type": "registry:file",
+          "target": "~/docs/conventions.md"
+        },
+        {
+          "path": "docs/registry.md",
+          "type": "registry:file",
+          "target": "~/docs/registry.md"
+        },
+        {
+          "path": "agent/AGENTS.md",
+          "type": "registry:file",
+          "target": "~/AGENTS.md"
+        },
+        {
+          "path": "agent/ARCHITECTURE.md",
+          "type": "registry:file",
+          "target": "~/docs/ARCHITECTURE.md"
+        },
+        {
+          "path": "docs/ai-elements-icons.md",
+          "type": "registry:file",
+          "target": "~/docs/ai-elements-icons.md"
+        },
+        {
+          "path": "docs/bricks.md",
+          "type": "registry:file",
+          "target": "~/docs/bricks.md"
+        }
+      ],
+      "docs": "Installs `docs/architecture.md`, `docs/conventions.md`, `docs/registry.md`, `docs/ARCHITECTURE.md`, `docs/ai-elements-icons.md`, `docs/bricks.md` and `AGENTS.md` in the consumer project."
+    },
+    {
+      "name": "agent-skills",
+      "type": "registry:item",
+      "title": "Agent skills",
+      "description": "Agent-facing skill packs covering shadcn registry authoring, Next.js application shell construction, tailwind-compose patterns, the ui-sdk primitive API and how to compose shadcn/ui presentation with ui-sdk behavior.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "files": [
+        {
+          "path": "skills/shadcn-registry-authoring/SKILL.md",
+          "type": "registry:file",
+          "target": "~/skills/shadcn-registry-authoring/SKILL.md"
+        },
+        {
+          "path": "skills/nextjs-app-shell/SKILL.md",
+          "type": "registry:file",
+          "target": "~/skills/nextjs-app-shell/SKILL.md"
+        },
+        {
+          "path": "skills/tailwind-compose-patterns/SKILL.md",
+          "type": "registry:file",
+          "target": "~/skills/tailwind-compose-patterns/SKILL.md"
+        },
+        {
+          "path": "skills/ui-sdk/SKILL.md",
+          "type": "registry:file",
+          "target": "~/skills/ui-sdk/SKILL.md"
+        },
+        {
+          "path": "skills/ui-sdk/references/agent-ready.md",
+          "type": "registry:file",
+          "target": "~/skills/ui-sdk/references/agent-ready.md"
+        },
+        {
+          "path": "skills/ui-sdk/references/build-interface.md",
+          "type": "registry:file",
+          "target": "~/skills/ui-sdk/references/build-interface.md"
+        },
+        {
+          "path": "skills/ui-sdk/references/create-component.md",
+          "type": "registry:file",
+          "target": "~/skills/ui-sdk/references/create-component.md"
+        },
+        {
+          "path": "skills/ui-sdk/references/patterns.md",
+          "type": "registry:file",
+          "target": "~/skills/ui-sdk/references/patterns.md"
+        },
+        {
+          "path": "skills/ui-sdk/references/styles.md",
+          "type": "registry:file",
+          "target": "~/skills/ui-sdk/references/styles.md"
+        },
+        {
+          "path": "skills/ui-sdk/references/testing.md",
+          "type": "registry:file",
+          "target": "~/skills/ui-sdk/references/testing.md"
+        },
+        {
+          "path": "skills/ui-sdk/references/web-components.md",
+          "type": "registry:file",
+          "target": "~/skills/ui-sdk/references/web-components.md"
+        },
+        {
+          "path": "skills/shadcn-uisdk-composition/SKILL.md",
+          "type": "registry:file",
+          "target": "~/skills/shadcn-uisdk-composition/SKILL.md"
+        }
+      ],
+      "docs": "Installs skill packs under `skills/`. Point your agent at the installed `SKILL.md` files to pick up the conventions used by this template. The ui-sdk pack also ships its reference pages under `skills/ui-sdk/references/`."
+    },
+    {
+      "name": "add-deps",
+      "type": "registry:file",
+      "title": "Add dependencies script",
+      "description": "Script to layer your own dependencies on top of the base setup without editing package.json by hand.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "files": [
+        {
+          "path": "scripts/add-deps.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/add-deps.mjs"
+        }
+      ],
+      "docs": "Run `node scripts/add-deps.mjs <package>[@version]` to add runtime dependencies, `node scripts/add-deps.mjs --dev <package>` for development dependencies, and `node scripts/add-deps.mjs --list` to inspect what is installed."
+    },
+    {
+      "name": "dashboard-layout",
+      "type": "registry:page",
+      "title": "Dashboard layout",
+      "description": "Route-group layout with the viewport configuration required for edge-to-edge mobile rendering.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "files": [
+        {
+          "path": "app/(app)/layout.tsx",
+          "type": "registry:page",
+          "target": "~/app/(app)/layout.tsx"
+        }
+      ],
+      "docs": "Creates `app/(app)/layout.tsx` in the consumer. Add your own pages under `app/(app)/`."
+    },
+    {
+      "name": "auth-bricks",
+      "type": "registry:block",
+      "title": "Auth bricks",
+      "description": "Prefabricated, presentational authentication views (auth shell, login/signup/forgot/reset/verify-email forms, pages and social provider buttons) composed from the ui component families. Stack-agnostic: wire them to any backend through the async onSubmit and onSelect props.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "registryDependencies": [
+        "Aesirlvu/project-template/lib-core",
+        "Aesirlvu/project-template/ui-core",
+        "Aesirlvu/project-template/ui-forms",
+        "Aesirlvu/project-template/ui-data-display"
+      ],
+      "files": [
+        {
+          "path": "components/bricks/auth-shell.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/auth-shell.tsx"
+        },
+        {
+          "path": "components/bricks/login-form.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/login-form.tsx"
+        },
+        {
+          "path": "components/bricks/signup-form.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/signup-form.tsx"
+        },
+        {
+          "path": "components/bricks/forgot-password-form.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/forgot-password-form.tsx"
+        },
+        {
+          "path": "components/bricks/reset-password-form.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/reset-password-form.tsx"
+        },
+        {
+          "path": "components/bricks/login-page.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/login-page.tsx"
+        },
+        {
+          "path": "components/bricks/signup-page.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/signup-page.tsx"
+        },
+        {
+          "path": "components/bricks/forgot-password-page.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/forgot-password-page.tsx"
+        },
+        {
+          "path": "components/bricks/reset-password-page.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/reset-password-page.tsx"
+        },
+        {
+          "path": "components/bricks/verify-email-form.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/verify-email-form.tsx"
+        },
+        {
+          "path": "components/bricks/verify-email-page.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/verify-email-page.tsx"
+        },
+        {
+          "path": "components/bricks/auth-providers.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/auth-providers.tsx"
+        }
+      ],
+      "docs": "Presentational authentication views. Each form owns its pending and error state and takes an async `onSubmit`; `auth-providers` takes a `providers` list plus an async `onSelect`. Wire them to Better Auth by also installing the `auth-stack` item and passing `authClient.signIn.email(...)`, `authClient.signIn.social(...)` (and friends) as the callbacks. See docs/bricks.md."
     },
     {
       "name": "ai-elements",
       "type": "registry:block",
       "title": "AI Elements",
-      "description": "The 21 AI Elements patterns from shadcn/ui (chat, reasoning, tool, task, sources, prompt input and more) rebuilt on top of this project's UI kit, with Tabler icons instead of Lucide.",
+      "description": "The 21 AI Elements patterns from shadcn/ui (chat, reasoning, tool, task, sources, prompt input and more) rebuilt on top of this project's UI families, with Tabler icons instead of Lucide.",
       "author": "Aesirlvu <https://github.com/Aesirlvu>",
       "dependencies": [
         "@ai-sdk/react@^4.0.177",
@@ -438,7 +925,12 @@
         "remark-gfm@^4.0.1"
       ],
       "registryDependencies": [
-        "Aesirlvu/project-template/ui-kit"
+        "Aesirlvu/project-template/lib-core",
+        "Aesirlvu/project-template/ui-core",
+        "Aesirlvu/project-template/ui-forms",
+        "Aesirlvu/project-template/ui-overlays",
+        "Aesirlvu/project-template/ui-data-display",
+        "Aesirlvu/project-template/ui-feedback"
       ],
       "files": [
         {
@@ -562,268 +1054,7 @@
           "target": "@lib/message-animations.ts"
         }
       ],
-      "docs": "Requires `ui-kit`. Install with `npx shadcn@latest add Aesirlvu/project-template/ai-elements`. Patterns live under `components/ai-elements/`; the shared helpers `getMessageText`, `MESSAGE_ANIMATIONS` and `Markdown` are installed alongside them. Icons use `@tabler/icons-react`."
-    },
-    {
-      "name": "ai-stack",
-      "type": "registry:lib",
-      "title": "AI stack",
-      "description": "Optional AI SDK 7 integration through the Vercel AI Gateway, with a shared provider and a streaming completion helper.",
-      "author": "Aesirlvu <https://github.com/Aesirlvu>",
-      "dependencies": [
-        "ai@^7.0.165",
-        "zod@^4.6.7"
-      ],
-      "devDependencies": [
-        "@types/node@^20"
-      ],
-      "envVars": {
-        "AI_GATEWAY_API_KEY": "",
-        "AI_DEFAULT_MODEL": "openai/gpt-5-mini"
-      },
-      "files": [
-        {
-          "path": "lib/ai/provider.ts",
-          "type": "registry:lib",
-          "target": "@lib/ai/provider.ts"
-        },
-        {
-          "path": "lib/ai/completion.ts",
-          "type": "registry:lib",
-          "target": "@lib/ai/completion.ts"
-        },
-        {
-          "path": "env.example",
-          "type": "registry:file",
-          "target": "~/env.example"
-        }
-      ]
-    },
-    {
-      "name": "add-deps",
-      "type": "registry:file",
-      "title": "Add dependencies script",
-      "description": "Script to layer your own dependencies on top of the base setup without editing package.json by hand.",
-      "author": "Aesirlvu <https://github.com/Aesirlvu>",
-      "files": [
-        {
-          "path": "scripts/add-deps.mjs",
-          "type": "registry:file",
-          "target": "~/scripts/add-deps.mjs"
-        }
-      ],
-      "docs": "Run `node scripts/add-deps.mjs <package>[@version]` to add runtime dependencies, `node scripts/add-deps.mjs --dev <package>` for development dependencies, and `node scripts/add-deps.mjs --list` to inspect what is installed."
-    },
-    {
-      "name": "docs-pack",
-      "type": "registry:file",
-      "title": "Docs pack",
-      "description": "Architecture and conventions documentation plus agent instructions, ready to drop into a new project.",
-      "author": "Aesirlvu <https://github.com/Aesirlvu>",
-      "files": [
-        {
-          "path": "docs/architecture.md",
-          "type": "registry:file",
-          "target": "~/docs/architecture.md"
-        },
-        {
-          "path": "docs/conventions.md",
-          "type": "registry:file",
-          "target": "~/docs/conventions.md"
-        },
-        {
-          "path": "agent/AGENTS.md",
-          "type": "registry:file",
-          "target": "~/AGENTS.md"
-        },
-        {
-          "path": "agent/ARCHITECTURE.md",
-          "type": "registry:file",
-          "target": "~/docs/ARCHITECTURE.md"
-        },
-        {
-          "path": "docs/ai-elements-icons.md",
-          "type": "registry:file",
-          "target": "~/docs/ai-elements-icons.md"
-        },
-        {
-          "path": "docs/bricks.md",
-          "type": "registry:file",
-          "target": "~/docs/bricks.md"
-        }
-      ],
-      "docs": "Installs `docs/architecture.md`, `docs/conventions.md`, `docs/ARCHITECTURE.md`, `docs/ai-elements-icons.md`, `docs/bricks.md` and `AGENTS.md` in the consumer project."
-    },
-    {
-      "name": "app-shell",
-      "type": "registry:block",
-      "title": "App shell",
-      "description": "Desktop application shell with sidebar navigation, topbar, and reusable nav primitives.",
-      "author": "Aesirlvu <https://github.com/Aesirlvu>",
-      "registryDependencies": [
-        "Aesirlvu/project-template/base-setup"
-      ],
-      "files": [
-        {
-          "path": "components/shell/types.ts",
-          "type": "registry:lib",
-          "target": "@components/shell/types.ts"
-        },
-        {
-          "path": "components/shell/nav-link.tsx",
-          "type": "registry:component",
-          "target": "@components/shell/nav-link.tsx"
-        },
-        {
-          "path": "components/shell/sidebar-nav.tsx",
-          "type": "registry:component",
-          "target": "@components/shell/sidebar-nav.tsx"
-        },
-        {
-          "path": "components/shell/app-sidebar.tsx",
-          "type": "registry:component",
-          "target": "@components/shell/app-sidebar.tsx"
-        },
-        {
-          "path": "components/shell/app-topbar.tsx",
-          "type": "registry:component",
-          "target": "@components/shell/app-topbar.tsx"
-        },
-        {
-          "path": "components/shell/app-shell.tsx",
-          "type": "registry:component",
-          "target": "@components/shell/app-shell.tsx"
-        }
-      ],
-      "docs": "Requires `base-setup`. Import `AppShell` from `@/components/shell/app-shell` and pass a `NavSection[]` describing your navigation."
-    },
-    {
-      "name": "mobile-shell",
-      "type": "registry:block",
-      "title": "Mobile shell",
-      "description": "Mobile-first application shell with a drawer menu and bottom tab bar, including safe-area handling.",
-      "author": "Aesirlvu <https://github.com/Aesirlvu>",
-      "registryDependencies": [
-        "Aesirlvu/project-template/base-setup"
-      ],
-      "files": [
-        {
-          "path": "components/shell/types.ts",
-          "type": "registry:lib",
-          "target": "@components/shell/types.ts"
-        },
-        {
-          "path": "components/shell/nav-link.tsx",
-          "type": "registry:component",
-          "target": "@components/shell/nav-link.tsx"
-        },
-        {
-          "path": "components/shell/sidebar-nav.tsx",
-          "type": "registry:component",
-          "target": "@components/shell/sidebar-nav.tsx"
-        },
-        {
-          "path": "components/shell/mobile-nav.tsx",
-          "type": "registry:component",
-          "target": "@components/shell/mobile-nav.tsx"
-        },
-        {
-          "path": "components/shell/mobile-tab-bar.tsx",
-          "type": "registry:component",
-          "target": "@components/shell/mobile-tab-bar.tsx"
-        },
-        {
-          "path": "components/shell/mobile-shell.tsx",
-          "type": "registry:component",
-          "target": "@components/shell/mobile-shell.tsx"
-        }
-      ],
-      "docs": "Requires `base-setup`. Import `MobileShell` from `@/components/shell/mobile-shell` and `MobileTabBar` from `@/components/shell/mobile-tab-bar`."
-    },
-    {
-      "name": "dashboard-layout",
-      "type": "registry:page",
-      "title": "Dashboard layout",
-      "description": "Route-group layout with the viewport configuration required for edge-to-edge mobile rendering.",
-      "author": "Aesirlvu <https://github.com/Aesirlvu>",
-      "files": [
-        {
-          "path": "app/(app)/layout.tsx",
-          "type": "registry:page",
-          "target": "~/app/(app)/layout.tsx"
-        }
-      ],
-      "docs": "Creates `app/(app)/layout.tsx` in the consumer. Add your own pages under `app/(app)/`."
-    },
-    {
-      "name": "agent-skills",
-      "type": "registry:item",
-      "title": "Agent skills",
-      "description": "Agent-facing skill packs covering shadcn registry authoring, Next.js application shell construction, tailwind-compose patterns, the ui-sdk primitive API and how to compose shadcn/ui presentation with ui-sdk behavior.",
-      "author": "Aesirlvu <https://github.com/Aesirlvu>",
-      "files": [
-        {
-          "path": "skills/shadcn-registry-authoring/SKILL.md",
-          "type": "registry:file",
-          "target": "~/skills/shadcn-registry-authoring/SKILL.md"
-        },
-        {
-          "path": "skills/nextjs-app-shell/SKILL.md",
-          "type": "registry:file",
-          "target": "~/skills/nextjs-app-shell/SKILL.md"
-        },
-        {
-          "path": "skills/tailwind-compose-patterns/SKILL.md",
-          "type": "registry:file",
-          "target": "~/skills/tailwind-compose-patterns/SKILL.md"
-        },
-        {
-          "path": "skills/ui-sdk/SKILL.md",
-          "type": "registry:file",
-          "target": "~/skills/ui-sdk/SKILL.md"
-        },
-        {
-          "path": "skills/ui-sdk/references/agent-ready.md",
-          "type": "registry:file",
-          "target": "~/skills/ui-sdk/references/agent-ready.md"
-        },
-        {
-          "path": "skills/ui-sdk/references/build-interface.md",
-          "type": "registry:file",
-          "target": "~/skills/ui-sdk/references/build-interface.md"
-        },
-        {
-          "path": "skills/ui-sdk/references/create-component.md",
-          "type": "registry:file",
-          "target": "~/skills/ui-sdk/references/create-component.md"
-        },
-        {
-          "path": "skills/ui-sdk/references/patterns.md",
-          "type": "registry:file",
-          "target": "~/skills/ui-sdk/references/patterns.md"
-        },
-        {
-          "path": "skills/ui-sdk/references/styles.md",
-          "type": "registry:file",
-          "target": "~/skills/ui-sdk/references/styles.md"
-        },
-        {
-          "path": "skills/ui-sdk/references/testing.md",
-          "type": "registry:file",
-          "target": "~/skills/ui-sdk/references/testing.md"
-        },
-        {
-          "path": "skills/ui-sdk/references/web-components.md",
-          "type": "registry:file",
-          "target": "~/skills/ui-sdk/references/web-components.md"
-        },
-        {
-          "path": "skills/shadcn-uisdk-composition/SKILL.md",
-          "type": "registry:file",
-          "target": "~/skills/shadcn-uisdk-composition/SKILL.md"
-        }
-      ],
-      "docs": "Installs skill packs under `skills/`. Point your agent at the installed `SKILL.md` files to pick up the conventions used by this template. The ui-sdk pack also ships its reference pages under `skills/ui-sdk/references/`."
+      "docs": "Requires the `ui-core`, `ui-forms`, `ui-overlays`, `ui-data-display` and `ui-feedback` families. Install with `npx shadcn@latest add Aesirlvu/project-template/ai-elements`. Patterns live under `components/ai-elements/`; the shared helpers `getMessageText`, `MESSAGE_ANIMATIONS` and `Markdown` are installed alongside them. Icons use `@tabler/icons-react`."
     },
     {
       "name": "ui-primitives",
@@ -836,7 +1067,7 @@
         "@ui-sdk/react@^0.1.0-beta.6"
       ],
       "registryDependencies": [
-        "Aesirlvu/project-template/ui-kit"
+        "Aesirlvu/project-template/lib-core"
       ],
       "files": [
         {
@@ -871,134 +1102,6 @@
         }
       ],
       "docs": "Installs the primitives and the shadcn + ui-sdk compositions. Requires the ui-sdk layer in the global stylesheet: put `@layer ui-sdk;` above `@import \"tailwindcss\"` and import `@ui-sdk/core/web.css` in the components layer. Read the shadcn-uisdk-composition skill before extending these components."
-    },
-    {
-      "name": "auth-bricks",
-      "type": "registry:block",
-      "title": "Auth bricks",
-      "description": "Prefabricated, presentational authentication views (auth shell, login/signup/forgot/reset/verify-email forms, pages and social provider buttons) composed from the ui-kit. Stack-agnostic: wire them to any backend through the async onSubmit and onSelect props.",
-      "author": "Aesirlvu <https://github.com/Aesirlvu>",
-      "registryDependencies": [
-        "Aesirlvu/project-template/ui-kit"
-      ],
-      "files": [
-        {
-          "path": "components/bricks/auth-shell.tsx",
-          "type": "registry:component",
-          "target": "@components/bricks/auth-shell.tsx"
-        },
-        {
-          "path": "components/bricks/login-form.tsx",
-          "type": "registry:component",
-          "target": "@components/bricks/login-form.tsx"
-        },
-        {
-          "path": "components/bricks/signup-form.tsx",
-          "type": "registry:component",
-          "target": "@components/bricks/signup-form.tsx"
-        },
-        {
-          "path": "components/bricks/forgot-password-form.tsx",
-          "type": "registry:component",
-          "target": "@components/bricks/forgot-password-form.tsx"
-        },
-        {
-          "path": "components/bricks/reset-password-form.tsx",
-          "type": "registry:component",
-          "target": "@components/bricks/reset-password-form.tsx"
-        },
-        {
-          "path": "components/bricks/login-page.tsx",
-          "type": "registry:component",
-          "target": "@components/bricks/login-page.tsx"
-        },
-        {
-          "path": "components/bricks/signup-page.tsx",
-          "type": "registry:component",
-          "target": "@components/bricks/signup-page.tsx"
-        },
-        {
-          "path": "components/bricks/forgot-password-page.tsx",
-          "type": "registry:component",
-          "target": "@components/bricks/forgot-password-page.tsx"
-        },
-        {
-          "path": "components/bricks/reset-password-page.tsx",
-          "type": "registry:component",
-          "target": "@components/bricks/reset-password-page.tsx"
-        },
-        {
-          "path": "components/bricks/verify-email-form.tsx",
-          "type": "registry:component",
-          "target": "@components/bricks/verify-email-form.tsx"
-        },
-        {
-          "path": "components/bricks/verify-email-page.tsx",
-          "type": "registry:component",
-          "target": "@components/bricks/verify-email-page.tsx"
-        },
-        {
-          "path": "components/bricks/auth-providers.tsx",
-          "type": "registry:component",
-          "target": "@components/bricks/auth-providers.tsx"
-        }
-      ],
-      "docs": "Presentational authentication views. Each form owns its pending and error state and takes an async `onSubmit`; `auth-providers` takes a `providers` list plus an async `onSelect`. Wire them to Better Auth by also installing the `auth-stack` item and passing `authClient.signIn.email(...)`, `authClient.signIn.social(...)` (and friends) as the callbacks. See docs/bricks.md."
-    },
-    {
-      "name": "auth-stack",
-      "type": "registry:lib",
-      "title": "Auth stack",
-      "description": "Optional Better Auth + Drizzle ORM + Neon (Postgres) integration: server and client auth instances, the Drizzle schema and database client, the drizzle-kit config, and the Next.js route handler.",
-      "author": "Aesirlvu <https://github.com/Aesirlvu>",
-      "dependencies": [
-        "better-auth@^1.7.29",
-        "drizzle-orm@^0.45.4",
-        "@neondatabase/serverless@^1.2.2"
-      ],
-      "devDependencies": [
-        "drizzle-kit@^0.31.11",
-        "pg@^8.23.1",
-        "@types/pg@^8.15.5"
-      ],
-      "envVars": {
-        "BETTER_AUTH_SECRET": "",
-        "BETTER_AUTH_URL": "http://localhost:3000",
-        "DATABASE_URL": ""
-      },
-      "files": [
-        {
-          "path": "lib/db/index.ts",
-          "type": "registry:lib",
-          "target": "@lib/db/index.ts"
-        },
-        {
-          "path": "lib/db/schema/auth.ts",
-          "type": "registry:lib",
-          "target": "@lib/db/schema/auth.ts"
-        },
-        {
-          "path": "lib/auth.ts",
-          "type": "registry:lib",
-          "target": "@lib/auth.ts"
-        },
-        {
-          "path": "lib/auth-client.ts",
-          "type": "registry:lib",
-          "target": "@lib/auth-client.ts"
-        },
-        {
-          "path": "drizzle.config.ts",
-          "type": "registry:file",
-          "target": "~/drizzle.config.ts"
-        },
-        {
-          "path": "templates/auth/route.ts",
-          "type": "registry:file",
-          "target": "~/app/api/auth/[...all]/route.ts"
-        }
-      ],
-      "docs": "Requires DATABASE_URL (Neon Postgres), BETTER_AUTH_SECRET (>=32 chars, `openssl rand -base64 32`) and BETTER_AUTH_URL. Generate and apply the schema with `npx drizzle-kit generate` then `npx drizzle-kit migrate`. The route handler installs to app/api/auth/[...all]/route.ts. Pair with `auth-bricks` for the views. See docs/bricks.md."
     }
   ]
 }
