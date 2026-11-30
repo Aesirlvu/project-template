@@ -117,8 +117,9 @@ Two deliberate differences from the upstream docs:
 | Brick | What it renders |
 | --- | --- |
 | `auth-shell` | Centered, safe-area-aware page frame with an optional title, description, and footer |
-| `login-form`, `signup-form`, `forgot-password-form`, `reset-password-form` | The form card; each owns its `pending` / `error` state |
-| `login-page`, `signup-page`, `forgot-password-page`, `reset-password-page` | `auth-shell` + its form + cross-links |
+| `login-form`, `signup-form`, `forgot-password-form`, `reset-password-form`, `verify-email-form` | The form card; each owns its `pending` / `error` state |
+| `auth-providers` | Social sign-in buttons driven by a `providers` list and an async `onSelect` |
+| `login-page`, `signup-page`, `forgot-password-page`, `reset-password-page`, `verify-email-page` | `auth-shell` + its form + cross-links |
 
 Bricks are stack-agnostic: they never import an auth client. Each form takes a single
 async `onSubmit`:

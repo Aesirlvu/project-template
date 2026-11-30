@@ -72,6 +72,14 @@ proyecto"; "asi como configs de betterAuth"; "teniendo en cuenta el carácter de
 este proyecto, siguiendo con las convenciones arquitectonicas y de componentes compuestos";
 persistence choice "Drizzle + postgres (neon) es el stack que utilizo por default".
 
+S11. Extension brick `verify-email-form.tsx` + `verify-email-page.tsx`: a card that resends
+the verification link, asking for an email only when the `email` prop is absent; owns
+`pending` / `error` / `sent`; takes `onSubmit?: (values: VerifyEmailValues) => void | Promise<void>`.
+
+S12. Extension brick `auth-providers.tsx`: renders a `providers` list (`{ id, label, icon? }`)
+as outline buttons under an "Or continue with" separator; takes `onSelect: (id: string) => void | Promise<void>`
+with a per-row pending state. The brick imports NO brand icons; the consumer supplies them.
+
 ## Tasks
 
 - T1 (S3) — auth-stack source files (`lib/db/**`, `lib/auth.ts`, `lib/auth-client.ts`,
@@ -81,6 +89,11 @@ persistence choice "Drizzle + postgres (neon) es el stack que utilizo por defaul
 - T4 (S8) — registry.json items + README table + docs-pack file. Route: inline (parent). Commit: —
 - T5 (S9) — contract test file (writer A) + `package.json` test wiring (parent). Commit: —
 - T6 (all) — typecheck/lint/build/test + registry validate. Route: inline (parent). Commit: —
+- T7 (S11,S12) — 3 extension bricks (`verify-email-form`, `verify-email-page`,
+  `auth-providers`) + registry/showcase/docs/README/contract-test wiring. Route: inline
+  (parent). Commit: —
+- T8 (S11,S12) — re-run typecheck/lint/build/test + registry validate. Route: inline (parent).
+  Commit: —
 
 ## Log
 
@@ -106,3 +119,6 @@ composability (forms reusable on their own; pages = shell + form + links).
 L6 (environment): `better-auth`, `drizzle-orm`, `@neondatabase/serverless` added to repo
 dependencies; `drizzle-kit`, `pg`, `@types/pg` to devDependencies so the stack files
 typecheck in this repo. `npm run build` never bundles them (nothing under `app/` imports them).
+
+L7 (user, verbatim): "si, verify-email y auth-providers". Adds the two extension bricks
+(S11/S12); same presentational contract, wired through `onSubmit` / `onSelect`.

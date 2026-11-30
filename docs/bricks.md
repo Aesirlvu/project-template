@@ -33,7 +33,9 @@ A brick is a client component under `components/bricks/` that:
 | `signup-form` | Name, email, password and terms; `onSubmit(SignupValues)` |
 | `forgot-password-form` | Email; shows a confirmation state after a successful `onSubmit` |
 | `reset-password-form` | New password and confirmation; validates that they match first |
-| `login-page`, `signup-page`, `forgot-password-page`, `reset-password-page` | `auth-shell` plus the matching form and cross-links |
+| `verify-email-form` | Resends the verification link; asks for an email only when none is given |
+| `auth-providers` | Social sign-in buttons; `onSelect(id)` over a `providers` list |
+| `login-page`, `signup-page`, `forgot-password-page`, `reset-password-page`, `verify-email-page` | `auth-shell` plus the matching form and cross-links |
 
 ## Wiring to Better Auth
 
@@ -75,6 +77,8 @@ The email-and-password flows in the bricks map to the Better Auth client as foll
 | `signup-form` | `authClient.signUp.email({ name, email, password })` |
 | `forgot-password-form` | `authClient.requestPasswordReset({ email, redirectTo: "/reset-password" })` |
 | `reset-password-form` | `authClient.resetPassword({ newPassword: password, token })` |
+| `verify-email-form` | `authClient.sendVerificationEmail({ email, callbackURL })` |
+| `auth-providers` | `authClient.signIn.social({ provider: id })` |
 
 `reset-password-form` receives no `token`; read it from the URL in the route and pass it
 through your `onSubmit` wrapper.

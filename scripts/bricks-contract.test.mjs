@@ -17,6 +17,9 @@ const brickNames = [
   "signup-page.tsx",
   "forgot-password-page.tsx",
   "reset-password-page.tsx",
+  "verify-email-form.tsx",
+  "verify-email-page.tsx",
+  "auth-providers.tsx",
 ]
 
 async function readSource(relativePath) {
@@ -73,6 +76,17 @@ check(
 check(
   "login-page imports login-form",
   loginPage.includes("@/components/bricks/login-form")
+)
+
+// 3b. verify-email-page composes the shell and the verify-email form.
+const verifyEmailPage = bricks.get("verify-email-page.tsx") ?? ""
+check(
+  "verify-email-page imports auth-shell",
+  verifyEmailPage.includes("@/components/bricks/auth-shell")
+)
+check(
+  "verify-email-page imports verify-email-form",
+  verifyEmailPage.includes("@/components/bricks/verify-email-form")
 )
 
 // 4. Every Input has a matching label (lenient per-file count heuristic).

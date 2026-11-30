@@ -876,7 +876,7 @@
       "name": "auth-bricks",
       "type": "registry:block",
       "title": "Auth bricks",
-      "description": "Prefabricated, presentational authentication views (auth shell, login/signup/forgot/reset forms and pages) composed from the ui-kit. Stack-agnostic: wire them to any backend through the async onSubmit prop.",
+      "description": "Prefabricated, presentational authentication views (auth shell, login/signup/forgot/reset/verify-email forms, pages and social provider buttons) composed from the ui-kit. Stack-agnostic: wire them to any backend through the async onSubmit and onSelect props.",
       "author": "Aesirlvu <https://github.com/Aesirlvu>",
       "registryDependencies": [
         "Aesirlvu/project-template/ui-kit"
@@ -926,9 +926,24 @@
           "path": "components/bricks/reset-password-page.tsx",
           "type": "registry:component",
           "target": "@components/bricks/reset-password-page.tsx"
+        },
+        {
+          "path": "components/bricks/verify-email-form.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/verify-email-form.tsx"
+        },
+        {
+          "path": "components/bricks/verify-email-page.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/verify-email-page.tsx"
+        },
+        {
+          "path": "components/bricks/auth-providers.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/auth-providers.tsx"
         }
       ],
-      "docs": "Presentational authentication views. Each form owns its pending and error state and takes an async `onSubmit`. Wire them to Better Auth by also installing the `auth-stack` item and passing `authClient.signIn.email(...)` (and friends) as `onSubmit`. See docs/bricks.md."
+      "docs": "Presentational authentication views. Each form owns its pending and error state and takes an async `onSubmit`; `auth-providers` takes a `providers` list plus an async `onSelect`. Wire them to Better Auth by also installing the `auth-stack` item and passing `authClient.signIn.email(...)`, `authClient.signIn.social(...)` (and friends) as the callbacks. See docs/bricks.md."
     },
     {
       "name": "auth-stack",
