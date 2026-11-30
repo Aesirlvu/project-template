@@ -119,6 +119,89 @@ for (const item of items) {
 check("every declared source path exists", missing.length === 0)
 if (missing.length > 0) for (const m of missing) console.log(`      missing ${m}`)
 
+// --- install-item.mjs supports the update flags ----------------------------
+// Regressed once: without --overwrite a non-interactive install stalls on
+// shadcn's per-file prompt ("would you like to overwrite?") and creates
+// nothing at all; without --no-deps a consumer that already has the dependency
+// layers has them planned for replacement.
+const installer = readFileSync(path.join(root, "scripts", "install-item.mjs"), "utf8")
+check("installer parses --overwrite", installer.includes('"--overwrite"'))
+check("installer parses --no-deps", installer.includes('"--no-deps"'))
+check(
+  "installer passes --overwrite through to shadcn add",
+  /args\.overwrite \? \["--overwrite"\]/.test(installer),
+)
+check("installer skips the dependency closure with --no-deps", /if \(!args\.noDeps\)/.test(installer))
+check(
+  "installer documents its flags in the usage line",
+  /--dry-run\] \[--overwrite\] \[--no-deps\]/.test(installer),
+)
+
+// --- item shape invariants --------------------------------------------------
+for (const item of items) {
+  check(
+    `'${item.name}' declares an author`,
+    typeof item.author === "string" && item.author.length > 0,
+  )
+}
+check(
+  "declares no unexpected items",
+  names.length === expected.length,
+)
+
+const untargeted = []
+for (const item of items) {
+  for (const file of item.files ?? []) {
+    const needsTarget =
+      file.type === "registry:file" || file.type === "registry:page"
+    if (needsTarget && file.target === undefined) {
+      untargeted.push(`${item.name}:${file.path}`)
+    }
+  }
+}
+check("every registry:file/registry:page file declares a target", untargeted.length === 0)
+for (const entry of untargeted) console.log(`      missing target ${entry}`)
+
+// A markdown source installs into the consumer as a file, never as a component.
+const misTyped = []
+for (const item of items) {
+  for (const file of item.files ?? []) {
+    if (file.path?.endsWith(".md") && file.type !== "registry:file") {
+      misTyped.push(`${item.name}:${file.path} (${file.type})`)
+    }
+  }
+}
+check("markdown sources are typed registry:file", misTyped.length === 0)
+for (const entry of misTyped) console.log(`      ${entry}`)
+
+// --- README stays in sync with the registry --------------------------------
+const readme = readFileSync(path.join(root, "README.md"), "utf8")
+const readmeLines = readme.split("\n")
+for (const name of names) {
+  check(`README lists item '${name}'`, readme.includes(`\`${name}\``))
+}
+check(
+  "README Usage documents ui-primitives",
+  readme.includes("project-template/ui-primitives"),
+)
+
+const rowFor = (item) => readmeLines.find((line) => line.startsWith(`| \`${item}\``))
+const uiCoreRow = rowFor("ui-core")
+const uiDataRow = rowFor("ui-data-display")
+check("README lists skeleton under ui-core", uiCoreRow?.includes("skeleton") === true)
+check(
+  "README does not list skeleton under ui-data-display",
+  uiDataRow !== undefined && !uiDataRow.includes("skeleton"),
+)
+
+const docsItem = items.find((i) => i.name === "docs-pack")
+for (const file of docsItem?.files ?? []) {
+  const base = path.basename(file.path)
+  if (base.endsWith(".md")) {
+    check(`README docs-pack row mentions ${base}`, readme.includes(base))
+  }
+}
+
 if (failures.length > 0) {
   console.error(`\nregistry contract: ${failures.length} mismatch(es).`)
   process.exit(1)

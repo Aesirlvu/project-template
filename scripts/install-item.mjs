@@ -3,20 +3,30 @@
 // closure) into a consumer project WITHOUT pushing this registry.
 //
 // Why it exists: shadcn resolves `registryDependencies` addresses over the
-// network (GitHub). This registry's newer items are not published, and
-// resolving `Aesirlvu/project-template/ui-kit` (an old, monolithic item) into a
-// consumer that already has the ui kit would plan destructive overwrites of
-// `components/ui/*` and inject CSS variables. This wrapper builds the items
-// locally, walks the same-repo dependency closure, strips those cross-repo
-// addresses from the built JSON, and installs the whole closure in one
-// `shadcn add` call.
+// network (GitHub). This registry's newer items are not published, and letting
+// shadcn resolve a cross-repo dependency into a consumer that already has those
+// layers would plan destructive overwrites of `components/ui/*` and inject CSS
+// variables. This wrapper builds the items locally, walks the same-repo
+// dependency closure, strips those cross-repo addresses from the built JSON, and
+// installs the whole closure in one `shadcn add` call.
 //
 // Usage:
-//   node scripts/install-item.mjs <item> [--cwd <consumer-dir>] [--dry-run] [--keep]
+//   node scripts/install-item.mjs <item> [--cwd <consumer-dir>] [--dry-run] [--overwrite] [--no-deps] [--keep]
+//
+// Flags:
+//   --overwrite  replace files that already exist in the consumer. Without it,
+//                shadcn prompts per file and defaults to "no", which stalls a
+//                non-interactive run and creates nothing.
+//   --no-deps    install only <item>, skipping its same-repo dependency closure.
+//                Use it when the consumer already has those layers and must not
+//                have them rewritten.
+//   --keep       keep the temporary build directory instead of deleting it, so
+//                the generated item JSON can be inspected.
 //
 // Examples:
 //   node scripts/install-item.mjs auth-bricks --cwd ../vookly/control-plane --dry-run
 //   node scripts/install-item.mjs ui-forms --cwd ../vookly/control-plane
+//   node scripts/install-item.mjs auth-bricks --no-deps --overwrite --cwd ../vookly/control-plane
 
 import { execFileSync } from "node:child_process"
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
@@ -28,11 +38,13 @@ const REGISTRY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const SAME_REPO = "Aesirlvu/project-template"
 
 function parseArgs(argv) {
-  const args = { item: undefined, cwd: process.cwd(), dryRun: false, keep: false }
+  const args = { item: undefined, cwd: process.cwd(), dryRun: false, overwrite: false, noDeps: false, keep: false }
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i]
     if (arg === "--cwd") args.cwd = path.resolve(argv[++i])
     else if (arg === "--dry-run") args.dryRun = true
+    else if (arg === "--overwrite") args.overwrite = true
+    else if (arg === "--no-deps") args.noDeps = true
     else if (arg === "--keep") args.keep = true
     else if (!arg.startsWith("--")) args.item = arg
   }
@@ -52,7 +64,7 @@ function run(bin, binArgs, cwd) {
 
 const args = parseArgs(process.argv.slice(2))
 if (args.item === undefined) {
-  console.error("usage: node scripts/install-item.mjs <item> [--cwd <dir>] [--dry-run] [--keep]")
+  console.error("usage: node scripts/install-item.mjs <item> [--cwd <dir>] [--dry-run] [--overwrite] [--no-deps] [--keep]")
   process.exit(2)
 }
 
@@ -91,7 +103,9 @@ function visit(name) {
     console.error(`Unresolved same-repo dependency '${name}'.`)
     process.exit(1)
   }
-  for (const dep of depItems(item)) visit(dep)
+  if (!args.noDeps) {
+    for (const dep of depItems(item)) visit(dep)
+  }
   order.push(name)
 }
 visit(args.item)
@@ -106,7 +120,16 @@ for (const name of order) {
 }
 
 console.log(`\nClosure for '${args.item}': ${order.join(" -> ")}`)
-run(shadcnBin(args.cwd), ["add", ...closureFiles, ...(args.dryRun ? ["--dry-run"] : ["-y"])], args.cwd)
+run(
+  shadcnBin(args.cwd),
+  [
+    "add",
+    ...closureFiles,
+    ...(args.dryRun ? ["--dry-run"] : ["-y"]),
+    ...(args.overwrite ? ["--overwrite"] : []),
+  ],
+  args.cwd
+)
 
 if (args.keep) {
   console.log(`\nKept build dir: ${buildDir}`)

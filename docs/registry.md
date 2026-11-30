@@ -46,10 +46,24 @@ Use these prefixes for new items so the layer is obvious from the address.
 Because newer items are not published, `shadcn add owner/repo/item` cannot resolve them, and resolving an old item's `registryDependencies` would pull the destructive legacy closure. Use the wrapper instead — it builds the items locally, walks the same-repo dependency closure, strips the cross-repo addresses, and installs the closure in one command:
 
 ```bash
-node scripts/install-item.mjs <item> --cwd <consumer-dir> [--dry-run]
+node scripts/install-item.mjs <item> --cwd <consumer-dir> [--dry-run] [--overwrite] [--no-deps]
 ```
 
+Flags:
+
+- `--dry-run` — print the plan (files, dependencies, and what would be replaced) without writing.
+- `--overwrite` — replace files that already exist. Without it shadcn prompts per file and defaults to "no", which stalls a non-interactive run and writes nothing.
+- `--no-deps` — install only `<item>`, skipping its same-repo dependency closure. Use it to update an item in a consumer that already has the dependency layers and must not have them rewritten.
+
 Always dry-run first when installing into a project that already has a ui kit.
+
+### Updating an already-installed item
+
+shadcn never replaces an existing file by itself: without `--overwrite` it asks per file and defaults to keeping it. To refresh a single item without touching any other layer:
+
+```bash
+node scripts/install-item.mjs auth-bricks --no-deps --overwrite --cwd <consumer-dir> --dry-run
+```
 
 ## Portability notes
 
