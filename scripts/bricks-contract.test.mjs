@@ -1,4 +1,4 @@
-// Verifies the auth-bricks contract without a DOM: the 9 presentational
+// Verifies the auth-bricks contract without a DOM: the 12 presentational
 // bricks exist, stay stack-agnostic (no auth/db imports), wire every Input
 // to a label, and registry.json declares the two distribution items.
 import { readFile } from "node:fs/promises"

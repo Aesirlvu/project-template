@@ -26,11 +26,11 @@ same file. See [`docs/registry.md`](docs/registry.md) for the rules.
 | --- | --- | --- |
 | `lib-core` | `registry:lib` | `lib/utils.ts`, `lib/tailwind-compose.ts`, `lib/compose-raw.ts` plus `cn` and `tailwind-compose` |
 | `theme` | `registry:base` | The design-system surface: `app/globals.css` (CSS variables), `components/theme-provider.tsx`, `postcss.config.mjs`. Instantiate once; nothing depends on it |
-| `ui-core` | `registry:block` | The 15 shared primitives (button, input, textarea, label, separator, dialog, sheet, tooltip, dropdown-menu, …) plus `use-mobile`, `use-highlighted-code` and the highlighter |
+| `ui-core` | `registry:block` | The 15 shared primitives (button, input, textarea, label, separator, dialog, sheet, tooltip, dropdown-menu, skeleton, …) plus `use-mobile`, `use-highlighted-code` and the highlighter |
 | `ui-forms` | `registry:block` | Form primitives: field, checkbox, radio-group, switch, select, native-select, input-otp, calendar, combobox, slider, questionnaire |
 | `ui-overlays` | `registry:block` | alert-dialog, drawer, popover, hover-card, context-menu, command |
 | `ui-navigation` | `registry:block` | breadcrumb, navigation-menu, menubar, pagination, tabs, sidebar, direction |
-| `ui-data-display` | `registry:block` | card, table, chart, accordion, avatar, badge, carousel, code-block, item, kbd, progress, skeleton, … |
+| `ui-data-display` | `registry:block` | card, table, chart, accordion, avatar, badge, carousel, code-block, item, kbd, progress, … |
 | `ui-feedback` | `registry:block` | alert, toast, spinner |
 | `ai-elements` | `registry:block` | The 21 AI Elements patterns from shadcn/ui (chat, reasoning, tool, task, sources, prompt input and more) rebuilt on this project's primitives, with Tabler icons |
 | `ai-stack` | `registry:lib` | Optional AI SDK 7 integration through the Vercel AI Gateway: shared provider, streaming helper, and environment variables |
@@ -42,8 +42,8 @@ same file. See [`docs/registry.md`](docs/registry.md) for the rules.
 | `db-stack` | `registry:lib` | Optional Drizzle ORM + Neon (Postgres): database client, Drizzle schema, and `drizzle.config.ts` |
 | `auth-stack` | `registry:lib` | Optional Better Auth wiring: server/client auth and the route handler (requires `db-stack`) |
 | `dashboard-layout` | `registry:page` | `app/(app)/layout.tsx` with the viewport configuration for edge-to-edge mobile rendering |
-| `docs-pack` | `registry:file` | `docs/architecture.md`, `docs/conventions.md`, `docs/registry.md`, `docs/README.md`, `docs/CHANGELOG.md`, `docs/ARCHITECTURE.md`, `docs/bricks.md`, and `AGENTS.md` |
-| `agent-skills` | `registry:item` | Agent skill packs under `skills/` for registry authoring and shell construction |
+| `docs-pack` | `registry:file` | `docs/architecture.md`, `docs/conventions.md`, `docs/registry.md`, `docs/README.md`, `docs/CHANGELOG.md`, `docs/ARCHITECTURE.md`, `docs/bricks.md`, `docs/ai-elements-icons.md`, and `AGENTS.md` |
+| `agent-skills` | `registry:item` | Agent skill packs under `skills/` for registry authoring, app-shell construction, class composition, and shadcn + ui-sdk composition |
 | `add-deps` | `registry:file` | `scripts/add-deps.mjs`, a script to add your own dependencies on top of the base setup |
 
 ## Usage
@@ -79,6 +79,9 @@ npx shadcn@latest add Aesirlvu/project-template/mobile-shell
 
 # prefabricated authentication views (presentational)
 npx shadcn@latest add Aesirlvu/project-template/auth-bricks
+
+# composed primitives (rating, segmented control, tree) and the data-grid
+npx shadcn@latest add Aesirlvu/project-template/ui-primitives
 
 # docs, route layout, agent skills, helper script
 npx shadcn@latest add Aesirlvu/project-template/docs-pack

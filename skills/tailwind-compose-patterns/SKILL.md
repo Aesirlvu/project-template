@@ -136,7 +136,7 @@ rendered by a route. Verify it in a running app: check that the expected
 conditional classes are present and that no state props leaked into the
 markup.
 
-`scripts/class-parity.probe.mjs` compares the class strings declared by each
+`scripts/class-parity.mjs` compares the class strings declared by each
 migrated primitive against the official registry raw files, and
-`scripts/carousel-state.probe.mjs` covers the carousel scroll-state derivation.
+`scripts/carousel-state.test.mjs` covers the carousel scroll-state derivation.
 Run both from the repository root after changing a variant definition.

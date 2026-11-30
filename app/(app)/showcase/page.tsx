@@ -62,13 +62,13 @@ export default function ShowcaseOverviewPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-10">
       <header className="flex flex-col gap-3">
         <Badge variant="secondary" className="w-fit">
-          registry: ui-kit
+          registry: ui-core
         </Badge>
         <h1 className="text-3xl font-semibold tracking-tight">
           Component showcase
         </h1>
         <p className="text-muted-foreground">
-          Every component shipped by the <code>ui-kit</code> registry item,
+          Every component shipped by the <code>ui-*</code> registry items,
           rendered live so you can check spacing, contrast, states and motion
           before adopting it in a real screen.
         </p>

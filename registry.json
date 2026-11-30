@@ -1102,7 +1102,7 @@
         },
         {
           "path": "components/primitives/data-grid.spec.md",
-          "type": "registry:component",
+          "type": "registry:file",
           "target": "@components/primitives/data-grid.spec.md"
         },
         {

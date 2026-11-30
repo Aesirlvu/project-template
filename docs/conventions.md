@@ -4,8 +4,8 @@
 
 ## Components
 
-- Use `cn(...)` from `@/lib/utils` for conditional class names. Do not introduce `clsx` or `tailwind-merge` separately.
-- Use `cva` for variants; keep variant definitions next to the component.
+- Use `compose` from `@/lib/utils` for class lists (see "Class composition" below). Do not introduce `clsx` or `tailwind-merge` separately.
+- Use `cva` only when the component exports its variants publicly (`buttonVariants` and friends); keep variant definitions next to the component.
 - Prefer the shadcn primitives in `components/ui/` over raw HTML for interactive elements.
 - Use `import type` for type-only imports.
 

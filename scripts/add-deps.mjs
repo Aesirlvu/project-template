@@ -59,9 +59,7 @@ if (packages.length === 0) {
 
 const target = devFlag ? "--save-dev" : "--save"
 const command = process.env.npm_execpath ? process.env.npm_execpath : "npm"
-const argv = process.env.npm_execpath
-  ? ["install", ...packages, target]
-  : ["install", ...packages, target]
+const argv = ["install", ...packages, target]
 
 console.log(`Installing ${packages.length} package(s) as ${devFlag ? "devDependencies" : "dependencies"}...`)
 

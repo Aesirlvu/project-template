@@ -54,7 +54,7 @@ Keep optional stacks in separate items so consumers only install what they need.
   "name": "app-shell",
   "type": "registry:block",
   "files": [{ "path": "components/shell/app-shell.tsx", "target": "@components/shell/app-shell.tsx" }],
-  "registryDependencies": ["owner/repo/base-setup"]
+  "registryDependencies": ["owner/repo/ui-core"]
 }
 ```
 
@@ -92,7 +92,7 @@ To ship them yourself:
    already has, and declare the missing support modules as files of the same
    item.
 3. Declare the dependency on the primitive set with
-   `registryDependencies: ["owner/repo/ui-kit"]` using the full address.
+   `registryDependencies: ["owner/repo/ui-core"]` using the full address.
 4. Keep the icon library consistent with the project. This template uses
    `@tabler/icons-react`, so upstream Lucide imports must be mapped — the
    fixed mapping is in `docs/ai-elements-icons.md`.

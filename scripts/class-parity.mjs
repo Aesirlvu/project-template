@@ -108,7 +108,9 @@ async function originalSource(name, { update }) {
 
   const response = await fetch(`${REGISTRY_URL}/${name}.json`)
   if (!response.ok) {
-    throw new Error(`Failed to fetch ${name}: ${response.status}`)
+    throw new Error(
+      `Failed to fetch ${name}: ${response.status}. The cached original is absent and the network is unavailable; rerun with --update on a connected machine to refresh .registry-cache/.`,
+    )
   }
   const payload = await response.json()
   const content = payload?.files?.[0]?.content

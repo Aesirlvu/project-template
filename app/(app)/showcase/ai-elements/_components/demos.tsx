@@ -445,8 +445,8 @@ const RESPONSE_MARKDOWN = `The item is ready to install:
 npx shadcn@latest add Aesirlvu/project-template/ai-elements
 \`\`\`
 
-It pulls **ui-kit** first, so the consumer keeps a single source of truth for
-the primitives.`
+It pulls the **ui-core** family first, so the consumer keeps a single source of
+truth for the primitives.`
 
 const CONVERSATION_MARKDOWN = `I added the patterns as **21 files** under
 \`components/ai-elements/\`, each one with the API from the migration guide.`
@@ -555,8 +555,8 @@ export function ReasoningDemo() {
       <Reasoning isStreaming={streaming} duration={4}>
         <ReasoningTrigger>Reasoning</ReasoningTrigger>
         <ReasoningContent>
-          The registry item depends on ui-kit, so it has to resolve the consumer
-          aliases before it copies the files.
+          The registry item depends on the ui families, so it has to resolve the
+          consumer aliases before it copies the files.
         </ReasoningContent>
       </Reasoning>
     </div>

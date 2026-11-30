@@ -17,7 +17,7 @@ Read the relevant guide under `node_modules/next/dist/docs/` before touching Nex
 
 ## Rules
 
-- Use `cn(...)`; do not add `clsx` or `tailwind-merge` separately.
+- Use `compose` from `@/lib/utils` for class lists; do not add `clsx` or `tailwind-merge` separately.
 - Consume semantic theme tokens (`bg-background`, `text-muted-foreground`) instead of raw colors.
 - Use `h-dvh`, never `h-screen`.
 - Interactive targets are at least 44px (`min-h-11`).

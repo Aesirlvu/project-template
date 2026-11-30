@@ -5,7 +5,7 @@
 Bricks are prefabricated views you can drop into a new project while scaffolding. They
 follow this template's separation between presentation and optional stacks:
 
-- **Presentation** — bricks compose the `ui-kit` primitives (`Card`, `Field`, `Input`,
+- **Presentation** — bricks compose the registry primitives (`Card`, `Field`, `Input`,
   `Button`, `Checkbox`) and own only their own local state. They never import a backend, a
   database client, or an auth library.
 - **Stack** — the wiring lives in an optional `registry:lib` item (`auth-stack`), exactly
@@ -72,8 +72,9 @@ export default function LoginRoute() {
 ```
 
 `auth-stack` installs the server instance (`lib/auth.ts`), the client
-(`lib/auth-client.ts`), the Drizzle client and schema (`lib/db/`), the `drizzle-kit`
-config, and the Next.js route handler (`app/api/auth/[...all]/route.ts`). It reads
+(`lib/auth-client.ts`), and the Next.js route handler
+(`app/api/auth/[...all]/route.ts`); it pulls `db-stack` for the Drizzle client,
+the schema (`lib/db/`) and the `drizzle-kit` config. It reads
 `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, and `DATABASE_URL` from the environment. Run
 `npx drizzle-kit generate` and then `npx drizzle-kit migrate` to create the `user`,
 `session`, `account`, and `verification` tables.

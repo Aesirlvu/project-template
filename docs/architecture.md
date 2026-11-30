@@ -85,7 +85,7 @@ Variant definitions live in two places, and the split is deliberate.
 | Application chrome under `components/shell/` | `tailwind-compose` | `@/lib/utils` |
 
 The primitives use the raw entry point so their rendered classes stay identical
-to the official shadcn implementation. `scripts/class-parity.probe.mjs` checks
+to the official shadcn implementation. `scripts/class-parity.mjs` checks
 that every migrated variant declares the same class strings as the original it
 replaces.
 
