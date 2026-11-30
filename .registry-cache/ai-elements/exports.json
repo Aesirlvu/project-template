@@ -1,0 +1,127 @@
+{
+ "chain-of-thought": [
+  "ChainOfThought",
+  "ChainOfThoughtHeader",
+  "ChainOfThoughtContent",
+  "ChainOfThoughtStep",
+  "ChainOfThoughtSearchResults"
+ ],
+ "chat": [
+  "Conversation",
+  "ConversationContent",
+  "ConversationScrollButton"
+ ],
+ "checkpoint": [
+  "Checkpoint",
+  "CheckpointIcon",
+  "CheckpointTrigger"
+ ],
+ "confirmation": [
+  "Confirmation",
+  "ConfirmationTitle",
+  "ConfirmationActions",
+  "ConfirmationAction"
+ ],
+ "context": [
+  "Context",
+  "ContextTrigger",
+  "ContextContent",
+  "ContextContentHeader"
+ ],
+ "file-tree": [
+  "FileTreeFolder",
+  "FileTreeFile"
+ ],
+ "inline-citation": [
+  "InlineCitationCard",
+  "InlineCitationCardTrigger",
+  "InlineCitationCardBody",
+  "InlineCitationSource"
+ ],
+ "message": [
+  "Message",
+  "MessageContent",
+  "MessageActions",
+  "MessageAction"
+ ],
+ "model-selector": [
+  "ModelSelector",
+  "ModelSelectorContent",
+  "ModelSelectorGroup",
+  "ModelSelectorItem",
+  "ModelSelectorSeparator"
+ ],
+ "plan": [
+  "Plan",
+  "PlanHeader",
+  "PlanTitle",
+  "PlanContent",
+  "PlanTrigger"
+ ],
+ "prompt-input": [
+  "PromptInputTextarea",
+  "PromptInputActionMenuTrigger",
+  "PromptInputSubmit",
+  "PromptInputHeader"
+ ],
+ "queue": [
+  "Queue",
+  "QueueSectionLabel",
+  "QueueList",
+  "QueueItem"
+ ],
+ "reasoning": [
+  "Reasoning",
+  "ReasoningTrigger",
+  "ReasoningContent"
+ ],
+ "sources": [
+  "Sources",
+  "SourcesTrigger",
+  "SourcesContent",
+  "Source"
+ ],
+ "stack-trace": [
+  "StackTrace",
+  "StackTraceHeader",
+  "StackTraceError",
+  "StackTraceContent",
+  "StackTraceFrames",
+  "StackTraceExpandButton"
+ ],
+ "subagent": [
+  "Agent",
+  "AgentHeader",
+  "AgentContent",
+  "AgentTools"
+ ],
+ "suggestion": [
+  "Suggestions",
+  "Suggestion"
+ ],
+ "task": [
+  "Task",
+  "TaskTrigger",
+  "TaskContent",
+  "TaskItem"
+ ],
+ "terminal": [
+  "Terminal",
+  "TerminalHeader",
+  "TerminalTitle",
+  "TerminalContent"
+ ],
+ "test-results": [
+  "TestResults",
+  "TestResultsHeader",
+  "TestResultsContent",
+  "TestSuite",
+  "Test",
+  "TestError"
+ ],
+ "tool": [
+  "Tool",
+  "ToolHeader",
+  "ToolContent"
+ ]
+}

@@ -1,4 +1,5 @@
-import { readFile } from "node:fs/promises"
+import { existsSync } from "node:fs"
+import { readFile, readdir } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -49,6 +50,24 @@ check("docs/README.md exists", readme !== null)
 for (const doc of docs) {
   const name = path.basename(doc)
   check(`docs/README.md indexes ${name}`, readme !== null && readme.includes(name))
+}
+
+// The index must not rot: every relative link resolves, and every document on
+// disk is reachable from it.
+const links = [...(readme ?? "").matchAll(/\]\(\.\/([^)]+)\)/g)].map((m) => m[1])
+check("docs/README.md links at least one document", links.length > 0)
+for (const href of links) {
+  check(
+    `docs/README.md link ./${href} resolves`,
+    existsSync(path.join(root, "docs", href)),
+  )
+}
+
+const onDisk = (await readdir(path.join(root, "docs"))).filter(
+  (file) => file.endsWith(".md") && file !== "README.md",
+)
+for (const file of onDisk) {
+  check(`docs/README.md indexes docs/${file}`, (readme ?? "").includes(`./${file}`))
 }
 
 const changelog = await read("docs/CHANGELOG.md")

@@ -41,5 +41,6 @@ next-env.d.ts
 # local agent skill registry
 /.atl/
 
-# cached upstream registry originals used by the class parity test
-/.registry-cache/
+# The upstream registry originals used by the class parity test live in
+# .registry-cache/ and are committed on purpose: `npm test` must pass offline.
+# Refresh them with `node scripts/class-parity.mjs --update`.
