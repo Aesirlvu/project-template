@@ -1,5 +1,7 @@
 # Bricks
 
+> Version 0.0.1 · Updated 2026-11-30
+
 Bricks are prefabricated views you can drop into a new project while scaffolding. They
 follow this template's separation between presentation and optional stacks:
 

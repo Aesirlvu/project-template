@@ -42,7 +42,7 @@ same file. See [`docs/registry.md`](docs/registry.md) for the rules.
 | `db-stack` | `registry:lib` | Optional Drizzle ORM + Neon (Postgres): database client, Drizzle schema, and `drizzle.config.ts` |
 | `auth-stack` | `registry:lib` | Optional Better Auth wiring: server/client auth and the route handler (requires `db-stack`) |
 | `dashboard-layout` | `registry:page` | `app/(app)/layout.tsx` with the viewport configuration for edge-to-edge mobile rendering |
-| `docs-pack` | `registry:file` | `docs/architecture.md`, `docs/conventions.md`, `docs/registry.md`, `docs/ARCHITECTURE.md`, `docs/bricks.md`, and `AGENTS.md` |
+| `docs-pack` | `registry:file` | `docs/architecture.md`, `docs/conventions.md`, `docs/registry.md`, `docs/README.md`, `docs/CHANGELOG.md`, `docs/ARCHITECTURE.md`, `docs/bricks.md`, and `AGENTS.md` |
 | `agent-skills` | `registry:item` | Agent skill packs under `skills/` for registry authoring and shell construction |
 | `add-deps` | `registry:file` | `scripts/add-deps.mjs`, a script to add your own dependencies on top of the base setup |
 

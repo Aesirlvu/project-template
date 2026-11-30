@@ -1,5 +1,7 @@
 # Registry layers
 
+> Version 0.0.1 · Updated 2026-11-30
+
 This repository is both a runnable app and a [shadcn registry](https://ui.shadcn.com/docs/registry). `registry.json` at the repo root is the source of truth. This document describes how the items are layered so installs stay **predictable** and **non-destructive**.
 
 ## The problem this solves

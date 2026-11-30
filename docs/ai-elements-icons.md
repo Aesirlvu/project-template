@@ -1,5 +1,7 @@
 # AI Elements icon mapping
 
+> Version 0.0.1 · Updated 2026-11-30
+
 The upstream AI Elements docs are written against `lucide-react`. This repo uses
 `@tabler/icons-react` (`components.json` → `iconLibrary: "tabler"`), so every
 icon in a pattern is swapped for its Tabler equivalent. Use this table; do not

@@ -730,9 +730,19 @@
           "path": "docs/bricks.md",
           "type": "registry:file",
           "target": "~/docs/bricks.md"
+        },
+        {
+          "path": "docs/README.md",
+          "type": "registry:file",
+          "target": "~/docs/README.md"
+        },
+        {
+          "path": "docs/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "~/docs/CHANGELOG.md"
         }
       ],
-      "docs": "Installs `docs/architecture.md`, `docs/conventions.md`, `docs/registry.md`, `docs/ARCHITECTURE.md`, `docs/ai-elements-icons.md`, `docs/bricks.md` and `AGENTS.md` in the consumer project."
+      "docs": "Installs `docs/architecture.md`, `docs/conventions.md`, `docs/registry.md`, `docs/README.md`, `docs/CHANGELOG.md`, `docs/ARCHITECTURE.md`, `docs/ai-elements-icons.md`, `docs/bricks.md` and `AGENTS.md` in the consumer project."
     },
     {
       "name": "agent-skills",

@@ -1,5 +1,7 @@
 # Conventions
 
+> Version 0.0.1 · Updated 2026-11-30
+
 ## Components
 
 - Use `cn(...)` from `@/lib/utils` for conditional class names. Do not introduce `clsx` or `tailwind-merge` separately.
@@ -158,3 +160,16 @@ derives the scroll state from the Embla API during render and uses a
 - Never place `package.json` in `files[]`; declare dependencies instead.
 - Keep the layered DAG: nothing depends on `theme` (or any `registry:base`), no two items write the same `target`, and component families depend only on `lib-core` plus `ui-core`. See `docs/registry.md`.
 - Name new items by layer: `lib-*`, `theme`, `ui-*`, `shell-*`, `*-stack`, `docs-*`.
+
+## Documentation versioning
+
+- Every document under `docs/` starts with a metadata line directly under its title:
+
+  ```md
+  > Version 0.0.1 · Updated 2026-11-30
+  ```
+
+- The `Version` tracks the project version in `package.json`; refresh the `Updated` date whenever you edit the document.
+- Record notable changes under `## [Unreleased]` in [`docs/CHANGELOG.md`](./CHANGELOG.md) using [Keep a Changelog](https://keepachangelog.com/) categories.
+- [`docs/README.md`](./README.md) indexes every document; add a row when you add a document.
+- `scripts/docs-contract.test.mjs` enforces all of the above as part of `npm test`.

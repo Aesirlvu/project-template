@@ -1,5 +1,7 @@
 # Architecture
 
+> Version 0.0.1 · Updated 2026-11-30
+
 This repository is both a runnable Next.js application and a [shadcn](https://ui.shadcn.com) GitHub registry.
 
 ## Layers
