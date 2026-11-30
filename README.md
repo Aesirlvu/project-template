@@ -18,20 +18,33 @@ Registry](https://ui.shadcn.com/docs/registry). It serves two purposes:
 
 ## Registry items
 
+The items form a layered DAG so installs stay predictable and non-destructive:
+installing a component never overwrites your theme, and no two items write the
+same file. See [`docs/registry.md`](docs/registry.md) for the rules.
+
 | Item | Type | What it installs |
 | --- | --- | --- |
-| `base-setup` | `registry:base` | Design system base: CSS variables, theme provider, Button component, utilities, and the base dependencies |
-| `ui-kit` | `registry:block` | The full shadcn/ui component set (63 components) plus its hooks and utilities, with internal variants migrated to `tailwind-compose` (requires `base-setup`) |
-| `ai-elements` | `registry:block` | The 21 AI Elements patterns from shadcn/ui (chat, reasoning, tool, task, sources, prompt input and more) rebuilt on this project's UI kit, with Tabler icons (requires `ui-kit`) |
+| `lib-core` | `registry:lib` | `lib/utils.ts`, `lib/tailwind-compose.ts`, `lib/compose-raw.ts` plus `cn` and `tailwind-compose` |
+| `theme` | `registry:base` | The design-system surface: `app/globals.css` (CSS variables), `components/theme-provider.tsx`, `postcss.config.mjs`. Instantiate once; nothing depends on it |
+| `ui-core` | `registry:block` | The 15 shared primitives (button, input, textarea, label, separator, dialog, sheet, tooltip, dropdown-menu, …) plus `use-mobile`, `use-highlighted-code` and the highlighter |
+| `ui-forms` | `registry:block` | Form primitives: field, checkbox, radio-group, switch, select, native-select, input-otp, calendar, combobox, slider, questionnaire |
+| `ui-overlays` | `registry:block` | alert-dialog, drawer, popover, hover-card, context-menu, command |
+| `ui-navigation` | `registry:block` | breadcrumb, navigation-menu, menubar, pagination, tabs, sidebar, direction |
+| `ui-data-display` | `registry:block` | card, table, chart, accordion, avatar, badge, carousel, code-block, item, kbd, progress, skeleton, … |
+| `ui-feedback` | `registry:block` | alert, toast, spinner |
+| `ai-elements` | `registry:block` | The 21 AI Elements patterns from shadcn/ui (chat, reasoning, tool, task, sources, prompt input and more) rebuilt on this project's primitives, with Tabler icons |
 | `ai-stack` | `registry:lib` | Optional AI SDK 7 integration through the Vercel AI Gateway: shared provider, streaming helper, and environment variables |
-| `add-deps` | `registry:file` | `scripts/add-deps.mjs`, a script to add your own dependencies on top of the base setup |
-| `docs-pack` | `registry:file` | `docs/architecture.md`, `docs/conventions.md`, `docs/ARCHITECTURE.md`, `docs/bricks.md`, and `AGENTS.md` |
-| `app-shell` | `registry:block` | Desktop shell: sidebar, topbar, nav primitives (requires `base-setup`) |
-| `mobile-shell` | `registry:block` | Mobile-first shell: drawer menu and bottom tab bar with safe-area handling (requires `base-setup`) |
+| `shell-core` | `registry:block` | Shared shell primitives: nav types, `nav-link`, `sidebar-nav` |
+| `app-shell` | `registry:block` | Desktop shell: sidebar, topbar, app shell |
+| `mobile-shell` | `registry:block` | Mobile-first shell: drawer menu and bottom tab bar with safe-area handling |
+| `auth-bricks` | `registry:block` | Prefabricated auth views — auth shell, login/signup/forgot/reset/verify forms, social providers and pages |
+| `ui-primitives` | `registry:block` | The composed primitives (`rating`, `segmented-control`, `tree`) and the data-grid primitive |
+| `db-stack` | `registry:lib` | Optional Drizzle ORM + Neon (Postgres): database client, Drizzle schema, and `drizzle.config.ts` |
+| `auth-stack` | `registry:lib` | Optional Better Auth wiring: server/client auth and the route handler (requires `db-stack`) |
 | `dashboard-layout` | `registry:page` | `app/(app)/layout.tsx` with the viewport configuration for edge-to-edge mobile rendering |
+| `docs-pack` | `registry:file` | `docs/architecture.md`, `docs/conventions.md`, `docs/registry.md`, `docs/ARCHITECTURE.md`, `docs/bricks.md`, and `AGENTS.md` |
 | `agent-skills` | `registry:item` | Agent skill packs under `skills/` for registry authoring and shell construction |
-| `auth-bricks` | `registry:block` | Prefabricated auth views — auth shell, login/signup/forgot/reset forms and pages — built on the ui-kit (requires `ui-kit`) |
-| `auth-stack` | `registry:lib` | Optional Better Auth + Drizzle ORM + Neon (Postgres) integration: server/client auth, Drizzle schema, database client, and route handler |
+| `add-deps` | `registry:file` | `scripts/add-deps.mjs`, a script to add your own dependencies on top of the base setup |
 
 ## Usage
 
@@ -41,11 +54,21 @@ The project needs a `tsconfig.json` and a `components.json` with aliases for
 `components`, `ui`, `lib`, and `hooks`.
 
 ```bash
-# base design system + dependencies
-npx shadcn@latest add Aesirlvu/project-template/base-setup
+# shared utilities (pulled automatically by the component families)
+npx shadcn@latest add Aesirlvu/project-template/lib-core
 
-# the full component set (63 components)
-npx shadcn@latest add Aesirlvu/project-template/ui-kit
+# the design-system surface — CSS variables, theme provider, postcss config
+npx shadcn@latest add Aesirlvu/project-template/theme
+
+# shared primitives (required by every component family)
+npx shadcn@latest add Aesirlvu/project-template/ui-core
+
+# the component families you need
+npx shadcn@latest add Aesirlvu/project-template/ui-forms
+npx shadcn@latest add Aesirlvu/project-template/ui-overlays
+npx shadcn@latest add Aesirlvu/project-template/ui-navigation
+npx shadcn@latest add Aesirlvu/project-template/ui-data-display
+npx shadcn@latest add Aesirlvu/project-template/ui-feedback
 
 # the AI Elements patterns (chat, reasoning, tool, task, ...)
 npx shadcn@latest add Aesirlvu/project-template/ai-elements
@@ -54,40 +77,53 @@ npx shadcn@latest add Aesirlvu/project-template/ai-elements
 npx shadcn@latest add Aesirlvu/project-template/app-shell
 npx shadcn@latest add Aesirlvu/project-template/mobile-shell
 
-# documentation and agent instructions
-npx shadcn@latest add Aesirlvu/project-template/docs-pack
-
-# route-group layout with mobile viewport settings
-npx shadcn@latest add Aesirlvu/project-template/dashboard-layout
-
-# AI integration, only when the project needs it
-npx shadcn@latest add Aesirlvu/project-template/ai-stack
-
 # prefabricated authentication views (presentational)
 npx shadcn@latest add Aesirlvu/project-template/auth-bricks
 
-# optional Better Auth + Drizzle + Neon wiring for those views
+# docs, route layout, agent skills, helper script
+npx shadcn@latest add Aesirlvu/project-template/docs-pack
+npx shadcn@latest add Aesirlvu/project-template/dashboard-layout
+npx shadcn@latest add Aesirlvu/project-template/agent-skills
+npx shadcn@latest add Aesirlvu/project-template/add-deps
+
+# optional config stacks, only when the project needs them
+npx shadcn@latest add Aesirlvu/project-template/db-stack
 npx shadcn@latest add Aesirlvu/project-template/auth-stack
+npx shadcn@latest add Aesirlvu/project-template/ai-stack
 ```
 
 Item dependencies are merged into your `package.json`, so your existing
 scripts, versions, and dependencies are preserved. Existing files are skipped
 rather than overwritten; add `--overwrite` to replace them.
 
-> If you already run `npx shadcn@latest add --all`, skip the `ui-kit` item.
-> That command installs the official shadcn registry and, with `--overwrite`,
-> silently reverts the primitives in this registry back to
-> `class-variance-authority`.
+> **Never point a `registryDependencies` entry at `theme`.** It owns
+> `app/globals.css` and the CSS variables; wiring it into a component would
+> overwrite your design system. No shipped item does.
 
 Set `AI_GATEWAY_API_KEY` in your environment to call hosted models. See the
 [AI Gateway documentation](https://vercel.com/docs/ai-gateway) for keys and
 model IDs.
 
+### Installing unpublished items (offline)
+
+Newer items are not pushed to GitHub yet, and resolving an item's
+`registryDependencies` over the network can pull a destructive closure. Use the
+wrapper, which builds the items locally, walks the same-repo dependency
+closure, strips the cross-repo addresses, and installs the closure in one
+command:
+
+```bash
+node scripts/install-item.mjs ui-forms --cwd ../my-app --dry-run
+node scripts/install-item.mjs auth-bricks --cwd ../my-app
+```
+
+Always dry-run first when installing into a project that already has a ui kit.
+
 ### AI Elements
 
 The `ai-elements` item installs the 21 AI Elements patterns documented at
 [ui.shadcn.com/docs/ai-elements](https://ui.shadcn.com/docs/ai-elements),
-rebuilt on top of this project's UI kit.
+rebuilt on top of this project's primitives.
 
 ```bash
 npx shadcn@latest add Aesirlvu/project-template/ai-elements
@@ -108,7 +144,7 @@ Two deliberate differences from the upstream docs:
   The full mapping lives in [`docs/ai-elements-icons.md`](docs/ai-elements-icons.md).
 - **No `streamdown`.** Markdown rendering goes through `react-markdown` and
   `remark-gfm`, reusing the `CodeBlock` component and the syntax highlighter
-  that ship with the `ui-kit`.
+  that ship with the primitives.
 
 ### View bricks and authentication
 
@@ -139,16 +175,21 @@ export default function Page() {
 }
 ```
 
-`auth-stack` is the optional Better Auth + Drizzle + Neon wiring that pairs with them:
+The optional wiring is split into two stacks. `db-stack` owns the database, and
+`auth-stack` owns Better Auth on top of it:
 
 ```bash
+npx shadcn@latest add Aesirlvu/project-template/db-stack
 npx shadcn@latest add Aesirlvu/project-template/auth-stack
 ```
 
-It installs `lib/auth.ts`, `lib/auth-client.ts`, `lib/db/index.ts`,
-`lib/db/schema/auth.ts`, `drizzle.config.ts`, and the route handler at
-`app/api/auth/[...all]/route.ts`. Set `DATABASE_URL`, `BETTER_AUTH_SECRET`
-(`openssl rand -base64 32`) and `BETTER_AUTH_URL`, then run:
+- `db-stack` installs `lib/db/index.ts`, `lib/db/schema/auth.ts`, and
+  `drizzle.config.ts`.
+- `auth-stack` installs `lib/auth.ts`, `lib/auth-client.ts`, and the route
+  handler at `app/api/auth/[...all]/route.ts`.
+
+Set `DATABASE_URL`, `BETTER_AUTH_SECRET` (`openssl rand -base64 32`) and
+`BETTER_AUTH_URL`, then run:
 
 ```bash
 npx drizzle-kit generate
@@ -207,7 +248,7 @@ Primitives that expose a public `xxxVariants` helper keep
 
 ```bash
 npx shadcn@latest list Aesirlvu/project-template
-npx shadcn@latest view Aesirlvu/project-template/base-setup
+npx shadcn@latest view Aesirlvu/project-template/lib-core
 ```
 
 ### As a template
@@ -224,7 +265,8 @@ npm run dev
 1. Create the source files in the repository. Registry source paths cannot
    start with a dot, so keep dotfile sources in a plain directory and map them
    to a dotfile target (`claude/CLAUDE.md` → `~/CLAUDE.md`).
-2. Add an entry to `items` in `registry.json`:
+2. Pick the layer and prefix (`lib-*`, `theme`, `ui-*`, `shell-*`, `*-stack`,
+   `docs-*`), then add an entry to `items` in `registry.json`:
 
 ```json
 {
@@ -233,7 +275,7 @@ npm run dev
   "title": "My item",
   "description": "What it installs.",
   "author": "Aesirlvu <https://github.com/Aesirlvu>",
-  "registryDependencies": ["Aesirlvu/project-template/base-setup"],
+  "registryDependencies": ["Aesirlvu/project-template/lib-core"],
   "files": [
     {
       "path": "components/my-item/my-item.tsx",
@@ -247,7 +289,8 @@ npm run dev
 - `registry:file` and `registry:page` items require a `target`.
 - Targets accept `~/` for the project root and `@components/`, `@ui/`,
   `@lib/`, `@hooks/` placeholders resolved against the consumer's aliases.
-- Reference other items with the fully qualified `owner/repo/item` form.
+- Reference other items with the fully qualified `owner/repo/item` form. Never
+  point a `registryDependencies` entry at `theme` or a deleted `base-setup`.
 - Declare dependencies in `dependencies` / `devDependencies`. Never put
   `package.json` in `files[]`: that is an overwrite, not a merge.
 
@@ -255,6 +298,7 @@ npm run dev
 
 ```bash
 npx shadcn@latest registry validate ./registry.json
+npm test
 git push
 ```
 
@@ -266,5 +310,5 @@ npm run lint       # ESLint
 npm run typecheck  # tsc --noEmit
 npm run build      # production build
 npm run format     # Prettier
-npm test           # carousel state + class parity against upstream shadcn
+npm test           # component contracts, class parity, and registry shape
 ```

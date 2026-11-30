@@ -5,8 +5,8 @@ This repository is both a runnable Next.js application and a [shadcn](https://ui
 ## Layers
 
 1. **`app/`** — Next.js App Router entry points. Route groups (`(app)`) organize layouts without affecting the URL.
-2. **`components/ui/`** — Primitive components generated or maintained for the shadcn registry. These are the lowest-level building blocks.
-3. **`components/shell/`** — Composable application chrome (sidebar, topbar, mobile navigation, tab bar). These consume `components/ui/` and are exported as registry items.
+2. **`components/ui/`** — Primitive components for the shadcn registry, split into the `ui-core` hub set plus the `ui-forms`, `ui-overlays`, `ui-navigation`, `ui-data-display` and `ui-feedback` families.
+3. **`components/shell/`** — Composable application chrome (sidebar, topbar, mobile navigation, tab bar). Consumes `components/ui/` and ships as `shell-core`, `app-shell` and `mobile-shell`.
 4. **`components/ai-elements/`** — The 21 AI Elements patterns (chat, reasoning, tool, task, sources, prompt input and more) rebuilt on top of `components/ui/`. Exported as the `ai-elements` registry item.
 5. **`lib/`** — Framework-agnostic utilities:
    - `lib/utils.ts` — re-exports `cn` plus the merging `compose` entry point.
@@ -30,9 +30,24 @@ This repository is both a runnable Next.js application and a [shadcn](https://ui
 - `dependencies` / `devDependencies`, which the CLI merges into the consumer's `package.json`. `package.json` itself is never shipped in `files[]` — that would offer an overwrite instead of a merge.
 - `registryDependencies` for composition. Cross-repo references use the full `owner/repo/item` form.
 
+## Registry layering
+
+Items form a layered DAG so installing one component never drags in the design
+system. The full model lives in `docs/registry.md`; the rules are:
+
+- **Nothing depends on `theme`.** Only the `theme` item writes `app/globals.css`, `postcss.config.mjs` and injects `cssVars`. A `registry:base` item is never a `registryDependencies` entry.
+- **No two items write the same target**, so an install can never overwrite another item's file with diverging content.
+- **Component families depend only on `lib-core` and `ui-core`** — never on each other.
+- **Configs are leaves.** Optional stacks (`db-stack`, `auth-stack`, `ai-stack`) depend only on a library or another stack.
+
 ## Dependency policy
 
-The base layer stays minimal. Optional stacks (AI, data, auth) ship as separate items so a consumer only installs what their use case requires. Anything not in the registry can be added later with `scripts/add-deps.mjs`, which preserves the consumer's existing scripts and versions.
+The `lib-core` layer stays minimal. Component families split the primitive set so
+a consumer installs only the families they use, and optional stacks (AI, data,
+auth) ship as separate leaf items. Anything not in the registry can be added
+later with `scripts/add-deps.mjs`, which preserves the consumer's existing
+scripts and versions. Because unpublished items cannot be resolved with
+`owner/repo/item`, install them through `scripts/install-item.mjs`.
 
 ## AI Elements
 

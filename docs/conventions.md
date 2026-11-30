@@ -156,3 +156,5 @@ derives the scroll state from the Embla API during render and uses a
 - `registry:file` and `registry:page` items require a `target`.
 - Reference registry items with the full `owner/repo/item` form.
 - Never place `package.json` in `files[]`; declare dependencies instead.
+- Keep the layered DAG: nothing depends on `theme` (or any `registry:base`), no two items write the same `target`, and component families depend only on `lib-core` plus `ui-core`. See `docs/registry.md`.
+- Name new items by layer: `lib-*`, `theme`, `ui-*`, `shell-*`, `*-stack`, `docs-*`.
