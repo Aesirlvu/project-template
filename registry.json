@@ -645,9 +645,14 @@
           "path": "docs/ai-elements-icons.md",
           "type": "registry:file",
           "target": "~/docs/ai-elements-icons.md"
+        },
+        {
+          "path": "docs/bricks.md",
+          "type": "registry:file",
+          "target": "~/docs/bricks.md"
         }
       ],
-      "docs": "Installs `docs/architecture.md`, `docs/conventions.md`, `docs/ARCHITECTURE.md`, `docs/ai-elements-icons.md` and `AGENTS.md` in the consumer project."
+      "docs": "Installs `docs/architecture.md`, `docs/conventions.md`, `docs/ARCHITECTURE.md`, `docs/ai-elements-icons.md`, `docs/bricks.md` and `AGENTS.md` in the consumer project."
     },
     {
       "name": "app-shell",
@@ -866,6 +871,119 @@
         }
       ],
       "docs": "Installs the primitives and the shadcn + ui-sdk compositions. Requires the ui-sdk layer in the global stylesheet: put `@layer ui-sdk;` above `@import \"tailwindcss\"` and import `@ui-sdk/core/web.css` in the components layer. Read the shadcn-uisdk-composition skill before extending these components."
+    },
+    {
+      "name": "auth-bricks",
+      "type": "registry:block",
+      "title": "Auth bricks",
+      "description": "Prefabricated, presentational authentication views (auth shell, login/signup/forgot/reset forms and pages) composed from the ui-kit. Stack-agnostic: wire them to any backend through the async onSubmit prop.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "registryDependencies": [
+        "Aesirlvu/project-template/ui-kit"
+      ],
+      "files": [
+        {
+          "path": "components/bricks/auth-shell.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/auth-shell.tsx"
+        },
+        {
+          "path": "components/bricks/login-form.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/login-form.tsx"
+        },
+        {
+          "path": "components/bricks/signup-form.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/signup-form.tsx"
+        },
+        {
+          "path": "components/bricks/forgot-password-form.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/forgot-password-form.tsx"
+        },
+        {
+          "path": "components/bricks/reset-password-form.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/reset-password-form.tsx"
+        },
+        {
+          "path": "components/bricks/login-page.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/login-page.tsx"
+        },
+        {
+          "path": "components/bricks/signup-page.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/signup-page.tsx"
+        },
+        {
+          "path": "components/bricks/forgot-password-page.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/forgot-password-page.tsx"
+        },
+        {
+          "path": "components/bricks/reset-password-page.tsx",
+          "type": "registry:component",
+          "target": "@components/bricks/reset-password-page.tsx"
+        }
+      ],
+      "docs": "Presentational authentication views. Each form owns its pending and error state and takes an async `onSubmit`. Wire them to Better Auth by also installing the `auth-stack` item and passing `authClient.signIn.email(...)` (and friends) as `onSubmit`. See docs/bricks.md."
+    },
+    {
+      "name": "auth-stack",
+      "type": "registry:lib",
+      "title": "Auth stack",
+      "description": "Optional Better Auth + Drizzle ORM + Neon (Postgres) integration: server and client auth instances, the Drizzle schema and database client, the drizzle-kit config, and the Next.js route handler.",
+      "author": "Aesirlvu <https://github.com/Aesirlvu>",
+      "dependencies": [
+        "better-auth@^1.7.29",
+        "drizzle-orm@^0.45.4",
+        "@neondatabase/serverless@^1.2.2"
+      ],
+      "devDependencies": [
+        "drizzle-kit@^0.31.11",
+        "pg@^8.23.1",
+        "@types/pg@^8.15.5"
+      ],
+      "envVars": {
+        "BETTER_AUTH_SECRET": "",
+        "BETTER_AUTH_URL": "http://localhost:3000",
+        "DATABASE_URL": ""
+      },
+      "files": [
+        {
+          "path": "lib/db/index.ts",
+          "type": "registry:lib",
+          "target": "@lib/db/index.ts"
+        },
+        {
+          "path": "lib/db/schema/auth.ts",
+          "type": "registry:lib",
+          "target": "@lib/db/schema/auth.ts"
+        },
+        {
+          "path": "lib/auth.ts",
+          "type": "registry:lib",
+          "target": "@lib/auth.ts"
+        },
+        {
+          "path": "lib/auth-client.ts",
+          "type": "registry:lib",
+          "target": "@lib/auth-client.ts"
+        },
+        {
+          "path": "drizzle.config.ts",
+          "type": "registry:file",
+          "target": "~/drizzle.config.ts"
+        },
+        {
+          "path": "templates/auth/route.ts",
+          "type": "registry:file",
+          "target": "~/app/api/auth/[...all]/route.ts"
+        }
+      ],
+      "docs": "Requires DATABASE_URL (Neon Postgres), BETTER_AUTH_SECRET (>=32 chars, `openssl rand -base64 32`) and BETTER_AUTH_URL. Generate and apply the schema with `npx drizzle-kit generate` then `npx drizzle-kit migrate`. The route handler installs to app/api/auth/[...all]/route.ts. Pair with `auth-bricks` for the views. See docs/bricks.md."
     }
   ]
 }

@@ -25,11 +25,13 @@ Registry](https://ui.shadcn.com/docs/registry). It serves two purposes:
 | `ai-elements` | `registry:block` | The 21 AI Elements patterns from shadcn/ui (chat, reasoning, tool, task, sources, prompt input and more) rebuilt on this project's UI kit, with Tabler icons (requires `ui-kit`) |
 | `ai-stack` | `registry:lib` | Optional AI SDK 7 integration through the Vercel AI Gateway: shared provider, streaming helper, and environment variables |
 | `add-deps` | `registry:file` | `scripts/add-deps.mjs`, a script to add your own dependencies on top of the base setup |
-| `docs-pack` | `registry:file` | `docs/architecture.md`, `docs/conventions.md`, `docs/ARCHITECTURE.md`, and `AGENTS.md` |
+| `docs-pack` | `registry:file` | `docs/architecture.md`, `docs/conventions.md`, `docs/ARCHITECTURE.md`, `docs/bricks.md`, and `AGENTS.md` |
 | `app-shell` | `registry:block` | Desktop shell: sidebar, topbar, nav primitives (requires `base-setup`) |
 | `mobile-shell` | `registry:block` | Mobile-first shell: drawer menu and bottom tab bar with safe-area handling (requires `base-setup`) |
 | `dashboard-layout` | `registry:page` | `app/(app)/layout.tsx` with the viewport configuration for edge-to-edge mobile rendering |
 | `agent-skills` | `registry:item` | Agent skill packs under `skills/` for registry authoring and shell construction |
+| `auth-bricks` | `registry:block` | Prefabricated auth views — auth shell, login/signup/forgot/reset forms and pages — built on the ui-kit (requires `ui-kit`) |
+| `auth-stack` | `registry:lib` | Optional Better Auth + Drizzle ORM + Neon (Postgres) integration: server/client auth, Drizzle schema, database client, and route handler |
 
 ## Usage
 
@@ -60,6 +62,12 @@ npx shadcn@latest add Aesirlvu/project-template/dashboard-layout
 
 # AI integration, only when the project needs it
 npx shadcn@latest add Aesirlvu/project-template/ai-stack
+
+# prefabricated authentication views (presentational)
+npx shadcn@latest add Aesirlvu/project-template/auth-bricks
+
+# optional Better Auth + Drizzle + Neon wiring for those views
+npx shadcn@latest add Aesirlvu/project-template/auth-stack
 ```
 
 Item dependencies are merged into your `package.json`, so your existing
@@ -101,6 +109,52 @@ Two deliberate differences from the upstream docs:
 - **No `streamdown`.** Markdown rendering goes through `react-markdown` and
   `remark-gfm`, reusing the `CodeBlock` component and the syntax highlighter
   that ship with the `ui-kit`.
+
+### View bricks and authentication
+
+`auth-bricks` ships presentational auth views under `components/bricks/`:
+
+| Brick | What it renders |
+| --- | --- |
+| `auth-shell` | Centered, safe-area-aware page frame with an optional title, description, and footer |
+| `login-form`, `signup-form`, `forgot-password-form`, `reset-password-form` | The form card; each owns its `pending` / `error` state |
+| `login-page`, `signup-page`, `forgot-password-page`, `reset-password-page` | `auth-shell` + its form + cross-links |
+
+Bricks are stack-agnostic: they never import an auth client. Each form takes a single
+async `onSubmit`:
+
+```tsx
+import { LoginPage } from "@/components/bricks/login-page"
+import { authClient } from "@/lib/auth-client"
+
+export default function Page() {
+  return (
+    <LoginPage
+      onSubmit={async ({ email, password, rememberMe }) => {
+        await authClient.signIn.email({ email, password, rememberMe })
+      }}
+    />
+  )
+}
+```
+
+`auth-stack` is the optional Better Auth + Drizzle + Neon wiring that pairs with them:
+
+```bash
+npx shadcn@latest add Aesirlvu/project-template/auth-stack
+```
+
+It installs `lib/auth.ts`, `lib/auth-client.ts`, `lib/db/index.ts`,
+`lib/db/schema/auth.ts`, `drizzle.config.ts`, and the route handler at
+`app/api/auth/[...all]/route.ts`. Set `DATABASE_URL`, `BETTER_AUTH_SECRET`
+(`openssl rand -base64 32`) and `BETTER_AUTH_URL`, then run:
+
+```bash
+npx drizzle-kit generate
+npx drizzle-kit migrate
+```
+
+See [`docs/bricks.md`](docs/bricks.md) for the full convention.
 
 ### Adding your own dependencies
 
