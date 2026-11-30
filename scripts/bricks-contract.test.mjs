@@ -100,6 +100,52 @@ for (const name of brickNames) {
   )
 }
 
+// 4b. Bricks author styles with the compose pattern, never cn(context).
+for (const name of brickNames) {
+  const source = bricks.get(name) ?? ""
+  check(
+    `components/bricks/${name} uses the compose pattern`,
+    source.includes("compose.")
+  )
+  check(
+    `components/bricks/${name} does not merge className with cn`,
+    !source.includes("className={cn(")
+  )
+}
+
+// 4c. The composed class lists keep the classes that moved out of plain strings.
+const classParity = {
+  "auth-shell.tsx": [
+    "min-h-dvh",
+    "env(safe-area-inset-top)",
+    "env(safe-area-inset-bottom)",
+    "max-w-sm",
+  ],
+  "login-form.tsx": ["w-full", "flex flex-col gap-6"],
+  "signup-form.tsx": ["w-full", "flex flex-col gap-6"],
+  "forgot-password-form.tsx": ["w-full", "flex flex-col gap-6"],
+  "reset-password-form.tsx": ["w-full", "flex flex-col gap-6"],
+  "verify-email-form.tsx": ["w-full", "flex flex-col gap-6"],
+  "auth-providers.tsx": [
+    "flex flex-col gap-4",
+    "grid gap-2",
+    "text-xs text-muted-foreground",
+    "contents",
+  ],
+  "login-page.tsx": ["touch-manipulation", "underline-offset-4"],
+  "signup-page.tsx": ["touch-manipulation", "underline-offset-4"],
+  "forgot-password-page.tsx": ["touch-manipulation", "underline-offset-4"],
+  "reset-password-page.tsx": ["touch-manipulation", "underline-offset-4"],
+  "verify-email-page.tsx": ["touch-manipulation", "underline-offset-4"],
+}
+
+for (const [name, tokens] of Object.entries(classParity)) {
+  const source = bricks.get(name) ?? ""
+  for (const token of tokens) {
+    check(`components/bricks/${name} keeps "${token}"`, source.includes(token))
+  }
+}
+
 // 5. registry.json declares both distribution items.
 let registry = null
 try {

@@ -14,6 +14,11 @@ All notable changes to this project are documented here. The format is based on
 - Contract tests `scripts/registry-contract.test.mjs` and `scripts/docs-contract.test.mjs`.
 - Documentation versioning: per-document version headers, `docs/README.md`, and this changelog.
 
+### Changed
+
+- Bricks author their class lists with the `compose` pattern from `@/lib/utils` instead of
+  plain `cn(...)` merges; `scripts/bricks-contract.test.mjs` enforces the style.
+
 ## [0.0.1]
 
 ### Added

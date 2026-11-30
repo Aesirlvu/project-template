@@ -7,11 +7,20 @@ import {
   ForgotPasswordForm,
   type ForgotPasswordValues,
 } from "@/components/bricks/forgot-password-form"
+import { compose } from "@/lib/utils"
 
 export type ForgotPasswordPageProps = {
   onSubmit?: (values: ForgotPasswordValues) => void | Promise<void>
   loginHref?: string
 }
+
+const PageFooter = compose.span(() => [
+  "flex flex-wrap items-center justify-center gap-x-4 gap-y-2",
+])
+
+const PageFooterLink = compose.a(() => [
+  "touch-manipulation underline underline-offset-4 hover:text-foreground",
+])
 
 export function ForgotPasswordPage({ onSubmit, loginHref = "/login" }: ForgotPasswordPageProps) {
   return (
@@ -19,14 +28,11 @@ export function ForgotPasswordPage({ onSubmit, loginHref = "/login" }: ForgotPas
       <ForgotPasswordForm
         onSubmit={onSubmit}
         footer={
-          <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <Link
-              href={loginHref}
-              className="touch-manipulation underline underline-offset-4 hover:text-foreground"
-            >
+          <PageFooter>
+            <PageFooterLink as={Link} href={loginHref}>
               Back to sign in
-            </Link>
-          </span>
+            </PageFooterLink>
+          </PageFooter>
         }
       />
     </AuthShell>

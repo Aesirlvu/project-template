@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import { cn } from "@/lib/utils"
+import { compose } from "@/lib/utils"
 
 export type AuthProvider = {
   id: string
@@ -18,6 +18,16 @@ export type AuthProvidersProps = Omit<React.ComponentProps<"div">, "onSelect"> &
   label?: string
   disabled?: boolean
 }
+
+const AuthProvidersRoot = compose.div<{ className?: string }>(() => ["flex flex-col gap-4"])
+
+const AuthProvidersLabel = compose.div(() => ["flex items-center gap-3"])
+
+const AuthProvidersLabelText = compose.span(() => ["text-xs text-muted-foreground"])
+
+const AuthProvidersList = compose.div(() => ["grid gap-2"])
+
+const AuthProvidersIcon = compose.span(() => ["contents"])
 
 export function AuthProviders({
   providers,
@@ -39,15 +49,15 @@ export function AuthProviders({
   }
 
   return (
-    <div data-slot="auth-providers" className={cn("flex flex-col gap-4", className)} {...props}>
+    <AuthProvidersRoot data-slot="auth-providers" className={className} {...props}>
       {label !== "" ? (
-        <div className="flex items-center gap-3">
+        <AuthProvidersLabel>
           <Separator className="flex-1" />
-          <span className="text-xs text-muted-foreground">{label}</span>
+          <AuthProvidersLabelText>{label}</AuthProvidersLabelText>
           <Separator className="flex-1" />
-        </div>
+        </AuthProvidersLabel>
       ) : null}
-      <div className="grid gap-2">
+      <AuthProvidersList>
         {providers.map((provider) => (
           <Button
             key={provider.id}
@@ -60,14 +70,14 @@ export function AuthProviders({
             }}
           >
             {provider.icon !== undefined ? (
-              <span aria-hidden="true" className="contents">
+              <AuthProvidersIcon aria-hidden="true">
                 {provider.icon}
-              </span>
+              </AuthProvidersIcon>
             ) : null}
             {pendingId === provider.id ? `${provider.label}…` : provider.label}
           </Button>
         ))}
-      </div>
-    </div>
+      </AuthProvidersList>
+    </AuthProvidersRoot>
   )
 }

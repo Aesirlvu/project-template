@@ -19,7 +19,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { cn } from "@/lib/utils"
+import { compose } from "@/lib/utils"
 
 export type ForgotPasswordValues = {
   email: string
@@ -31,6 +31,10 @@ export type ForgotPasswordFormProps = Omit<React.ComponentProps<"form">, "onSubm
   footer?: React.ReactNode
   onSubmit?: (values: ForgotPasswordValues) => void | Promise<void>
 }
+
+const ForgotPasswordFormCard = compose.div<{ className?: string }>(() => ["w-full"])
+
+const ForgotPasswordFormBody = compose.form(() => ["flex flex-col gap-6"])
 
 export function ForgotPasswordForm({
   title = "Forgot your password?",
@@ -63,7 +67,7 @@ export function ForgotPasswordForm({
   }
 
   return (
-    <Card data-slot="forgot-password-form" className={cn("w-full", className)}>
+    <Card data-slot="forgot-password-form" className={ForgotPasswordFormCard.toClass({ className })}>
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
@@ -75,7 +79,7 @@ export function ForgotPasswordForm({
             spam folder.
           </FieldDescription>
         ) : (
-          <form className="flex flex-col gap-6" onSubmit={handleSubmit} {...props}>
+          <ForgotPasswordFormBody onSubmit={handleSubmit} {...props}>
             <FieldGroup>
               {error !== null ? <FieldError errors={[{ message: error }]} /> : null}
               <Field data-invalid={error !== null}>
@@ -94,7 +98,7 @@ export function ForgotPasswordForm({
             <Button type="submit" className="w-full" disabled={pending}>
               {pending ? "Sending…" : "Send reset link"}
             </Button>
-          </form>
+          </ForgotPasswordFormBody>
         )}
       </CardContent>
       {footer !== undefined ? <CardFooter>{footer}</CardFooter> : null}

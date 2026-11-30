@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/card"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { cn } from "@/lib/utils"
+import { compose } from "@/lib/utils"
 
 export type ResetPasswordValues = {
   password: string
@@ -26,6 +26,10 @@ export type ResetPasswordFormProps = Omit<React.ComponentProps<"form">, "onSubmi
   footer?: React.ReactNode
   onSubmit?: (values: ResetPasswordValues) => void | Promise<void>
 }
+
+const ResetPasswordFormCard = compose.div<{ className?: string }>(() => ["w-full"])
+
+const ResetPasswordFormBody = compose.form(() => ["flex flex-col gap-6"])
 
 export function ResetPasswordForm({
   title = "Reset password",
@@ -59,13 +63,13 @@ export function ResetPasswordForm({
   }
 
   return (
-    <Card data-slot="reset-password-form" className={cn("w-full", className)}>
+    <Card data-slot="reset-password-form" className={ResetPasswordFormCard.toClass({ className })}>
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
-        <form className="flex flex-col gap-6" onSubmit={handleSubmit} {...props}>
+        <ResetPasswordFormBody onSubmit={handleSubmit} {...props}>
           <FieldGroup>
             {error !== null ? <FieldError errors={[{ message: error }]} /> : null}
             <Field data-invalid={error !== null}>
@@ -96,7 +100,7 @@ export function ResetPasswordForm({
           <Button type="submit" className="w-full" disabled={pending}>
             {pending ? "Resetting…" : "Reset password"}
           </Button>
-        </form>
+        </ResetPasswordFormBody>
       </CardContent>
       {footer !== undefined ? <CardFooter>{footer}</CardFooter> : null}
     </Card>

@@ -14,7 +14,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { cn } from "@/lib/utils"
+import { compose } from "@/lib/utils"
 
 export type LoginValues = {
   email: string
@@ -28,6 +28,10 @@ export type LoginFormProps = Omit<React.ComponentProps<"form">, "onSubmit"> & {
   footer?: React.ReactNode
   onSubmit?: (values: LoginValues) => void | Promise<void>
 }
+
+const LoginFormCard = compose.div<{ className?: string }>(() => ["w-full"])
+
+const LoginFormBody = compose.form(() => ["flex flex-col gap-6"])
 
 export function LoginForm({
   title = "Sign in",
@@ -59,13 +63,13 @@ export function LoginForm({
   }
 
   return (
-    <Card data-slot="login-form" className={cn("w-full", className)}>
+    <Card data-slot="login-form" className={LoginFormCard.toClass({ className })}>
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
-        <form className="flex flex-col gap-6" onSubmit={handleSubmit} {...props}>
+        <LoginFormBody onSubmit={handleSubmit} {...props}>
           <FieldGroup>
             {error !== null ? <FieldError errors={[{ message: error }]} /> : null}
             <Field data-invalid={error !== null}>
@@ -100,7 +104,7 @@ export function LoginForm({
           <Button type="submit" className="w-full" disabled={pending}>
             {pending ? "Signing in…" : "Sign in"}
           </Button>
-        </form>
+        </LoginFormBody>
       </CardContent>
       {footer !== undefined ? <CardFooter>{footer}</CardFooter> : null}
     </Card>

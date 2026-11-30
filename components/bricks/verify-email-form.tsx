@@ -19,7 +19,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { cn } from "@/lib/utils"
+import { compose } from "@/lib/utils"
 
 export type VerifyEmailValues = {
   email: string
@@ -32,6 +32,10 @@ export type VerifyEmailFormProps = Omit<React.ComponentProps<"form">, "onSubmit"
   footer?: React.ReactNode
   onSubmit?: (values: VerifyEmailValues) => void | Promise<void>
 }
+
+const VerifyEmailFormCard = compose.div<{ className?: string }>(() => ["w-full"])
+
+const VerifyEmailFormBody = compose.form(() => ["flex flex-col gap-6"])
 
 export function VerifyEmailForm({
   title = "Verify your email",
@@ -63,13 +67,13 @@ export function VerifyEmailForm({
   }
 
   return (
-    <Card data-slot="verify-email-form" className={cn("w-full", className)}>
+    <Card data-slot="verify-email-form" className={VerifyEmailFormCard.toClass({ className })}>
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
-        <form className="flex flex-col gap-6" onSubmit={handleSubmit} {...props}>
+        <VerifyEmailFormBody onSubmit={handleSubmit} {...props}>
           <FieldGroup>
             {email !== undefined ? (
               <FieldDescription>Sent to {email}.</FieldDescription>
@@ -97,7 +101,7 @@ export function VerifyEmailForm({
           <Button type="submit" className="w-full" disabled={pending}>
             {pending ? "Sending…" : "Resend verification email"}
           </Button>
-        </form>
+        </VerifyEmailFormBody>
       </CardContent>
       {footer !== undefined ? <CardFooter>{footer}</CardFooter> : null}
     </Card>

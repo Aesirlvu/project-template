@@ -16,7 +16,7 @@ follow this template's separation between presentation and optional stacks:
 A brick is a client component under `components/bricks/` that:
 
 1. Starts with `"use client"` and exports its props type.
-2. Imports UI from `@/components/ui/*`, `cn` from `@/lib/utils`, and links from
+2. Imports UI from `@/components/ui/*`, `compose` from `@/lib/utils`, and links from
    `next/link`. It does not import `better-auth`, `drizzle-orm`, `@neondatabase/serverless`,
    `@/lib/auth`, `@/lib/auth-client`, or `@/lib/db`.
 3. Exposes behavior through typed props, not by reaching into a global. Auth forms take an
@@ -25,6 +25,13 @@ A brick is a client component under `components/bricks/` that:
 4. Carries a `data-slot` on its root and honors `docs/conventions.md` — labels via
    `FieldLabel htmlFor`, `aria-invalid` on errors, targets of at least 44px,
    `touch-manipulation` on tap controls, ternaries instead of `&&`, and safe-area padding.
+5. Authors its class lists with `compose` from `@/lib/utils` — `compose.div(() => ["…"])`
+   at module scope — instead of plain strings merged with `cn`. Static class lists stay
+   static; a state-driven class uses a `$`-prefixed prop and a strict boolean condition
+   (`conditional([…], ({ $open }) => $open === true)`). Merge a consumer `className` by
+   rendering the composed element directly, or, when the classes must land on a primitive
+   (`Card`, `Button`), with `toClass({ className })`. See
+   `skills/tailwind-compose-patterns/SKILL.md`.
 
 ## Auth bricks
 
